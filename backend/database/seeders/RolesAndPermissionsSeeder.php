@@ -47,7 +47,6 @@ class RolesAndPermissionsSeeder extends Seeder
             'view-reports',
             'manage-system-settings',
             'manage-suppliers',
-            'manage-chart-of-accounts',
         ];
 
         foreach ($permissions as $permission) {

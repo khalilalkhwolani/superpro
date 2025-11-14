@@ -15,16 +15,16 @@ use App\Http\Controllers\Api\GoodsReceiptController;
 use App\Http\Controllers\Api\PurchaseReturnController;
 use App\Http\Controllers\Api\SalesReturnController;
 use App\Http\Controllers\Api\SalesInvoiceController;
-use App\Http\Controllers\Api\SalesInvoiceItemController;
-use App\Http\Controllers\Api\InventoryController;
+use App\Http\Controllers\Api\SalesInvoic<<<<<<< HEAD
+use use App\Http\Controllers\Api\InventoryController;
 use App\Http\Controllers\Api\InventoryAdjustmentController;
 use App\Http\Controllers\Api\StockTransferController;
 use App\Http\Controllers\Api\StocktakeController;
 use App\Http\Controllers\Api\SupplierController;
 use App\Http\Controllers\Api\ChartOfAccountController;
-
-/*
-|--------------------------------------------------------------------------
+use App\Http\Controllers\Api\CustomerPaymentController;
+use App\Http\Controllers\Api\CashierSessionController;
+--------------------------------------------------------------
 | API Routes
 |--------------------------------------------------------------------------
 |
@@ -69,7 +69,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('purchase-returns', [PurchaseReturnController::class, 'store'])->middleware('permission:receive-goods');
 
     // Sales return route
-    Route::post('sales-returns', [SalesReturnController::class, 'store'])->middleware('permission:return-sales-item');
+    Route::post('sales-returns', [SalesReturnController::class, 'store'])->middleware('permission:process-sales-return');
+
+    // Customer payment route
+    Route::post('customer-payments', [CustomerPaymentController::class, 'store'])->middleware('permission:record-customer-payment');
+
+    // Cashier session routes
+    Route::post('cashier-sessions/open', [CashierSessionController::class, 'openSession'])->middleware('permission:open-cashier-session');
+    Route::post('cashier-sessions/{cashSession}/close', [CashierSessionController::class, 'closeSession'])->middleware('permission:close-cashier-session');
+troller::class, 'store'])->middleware('permission:return-sales-item');
+store'])->middleware('permission:return-sales-item');
 
     // Sales invoice items route
     Route::post('sales-invoices/{salesInvoice}/items', [SalesInvoiceItemController::class, 'store'])->middleware('permission:create-sales-invoice');
@@ -86,9 +95,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('stocktakes/{stocktake}/complete', [StocktakeController::class, 'complete'])->middleware('permission:complete-stocktake');
 
     // Supplier routes
-    Route::apiResource('suppliers', SupplierController::class)->middleware('permission:manage-suppliers');
-
+    Route::apiResource('suppliers', SupplierControlle
     // Chart of Accounts routes
     Route::get('chart-of-accounts/active', [ChartOfAccountController::class, 'active'])->middleware('permission:manage-chart-of-accounts');
     Route::apiResource('chart-of-accounts', ChartOfAccountController::class)->middleware('permission:manage-chart-of-accounts');
+)->
+ddleware('permission:manage-chart-of-accounts');
 });
