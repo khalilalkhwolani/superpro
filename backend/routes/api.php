@@ -16,6 +16,8 @@ use App\Http\Controllers\Api\PurchaseReturnController;
 use App\Http\Controllers\Api\SalesReturnController;
 use App\Http\Controllers\Api\SalesInvoiceController;
 use App\Http\Controllers\Api\SalesInvoiceItemController;
+use App\Http\Controllers\Api\CustomerPaymentController;
+use App\Http\Controllers\Api\CashierSessionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -63,7 +65,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('purchase-returns', [PurchaseReturnController::class, 'store'])->middleware('permission:receive-goods');
 
     // Sales return route
-    Route::post('sales-returns', [SalesReturnController::class, 'store'])->middleware('permission:return-sales-item');
+    Route::post('sales-returns', [SalesReturnController::class, 'store'])->middleware('permission:process-sales-return');
+
+    // Customer payment route
+    Route::post('customer-payments', [CustomerPaymentController::class, 'store'])->middleware('permission:record-customer-payment');
+
+    // Cashier session routes
+    Route::post('cashier-sessions/open', [CashierSessionController::class, 'openSession'])->middleware('permission:open-cashier-session');
+    Route::post('cashier-sessions/{cashSession}/close', [CashierSessionController::class, 'closeSession'])->middleware('permission:close-cashier-session');
 
     // Sales invoice items route
     Route::post('sales-invoices/{salesInvoice}/items', [SalesInvoiceItemController::class, 'store'])->middleware('permission:create-sales-invoice');

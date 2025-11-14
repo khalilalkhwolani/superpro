@@ -29,12 +29,24 @@ class SalesInvoiceController extends Controller
         $validator = Validator::make($request->all(), [
             'customer_id' => 'required|exists:customers,id',
             'branch_id' => 'required|exists:branches,id',
+            'warehouse_id' => 'required|exists:warehouses,id',
             'invoice_date' => 'required|date',
             'due_date' => 'nullable|date|after:invoice_date',
             'cash_register_id' => 'nullable|exists:cash_registers,id',
             'cash_register_session_id' => 'nullable|exists:cash_sessions,id',
             'source' => 'nullable|in:pos,online,mobile,api',
             'notes' => 'nullable|string',
+            'items' => 'required|array|min:1',
+            'items.*.product_id' => 'required|exists:products,id',
+            'items.*.quantity' => 'required|numeric|min:0.01',
+            'items.*.unit_price' => 'required|numeric|min:0',
+            'items.*.discount_percent' => 'nullable|numeric|min:0|max:100',
+            'items.*.discount_amount' => 'nullable|numeric|min:0',
+            'items.*.tax_percent' => 'nullable|numeric|min:0',
+            'items.*.tax_amount' => 'nullable|numeric|min:0',
+            'items.*.total' => 'required|numeric|min:0',
+            'coupon_code' => 'nullable|string|exists:coupons,code',
+            'loyalty_points_to_redeem' => 'nullable|integer|min:1',
         ]);
 
         if ($validator->fails()) {
@@ -45,7 +57,7 @@ class SalesInvoiceController extends Controller
 
         $salesInvoice = $this->salesInvoiceService->createInvoice($request->all(), $user->id);
 
-        return response()->json($salesInvoice->load(['customer', 'branch', 'user']), 201);
+        return response()->json($salesInvoice->load(['customer', 'branch', 'user', 'salesInvoiceItems.product']), 201);
     }
 
     public function show(SalesInvoice $salesInvoice)

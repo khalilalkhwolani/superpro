@@ -22,6 +22,12 @@ class RolesAndPermissionsSeeder extends Seeder
             'view-sales-invoices',
             'update-sales-invoice',
             'delete-sales-invoice',
+            'process-sales-return',
+            'record-customer-payment',
+            'open-cashier-session',
+            'close-cashier-session',
+            'create-coupon',
+            'manage-promotions',
             'return-sales-item',
             'manage-inventory',
             'manage-users',
@@ -37,6 +43,7 @@ class RolesAndPermissionsSeeder extends Seeder
         // Create roles
         $superAdmin = Role::firstOrCreate(['name' => 'Super-Admin']);
         $warehouseManager = Role::firstOrCreate(['name' => 'Warehouse-Manager']);
+        $salesManager = Role::firstOrCreate(['name' => 'Sales-Manager']);
         $cashier = Role::firstOrCreate(['name' => 'Cashier']);
 
         // Assign permissions to roles
@@ -51,10 +58,25 @@ class RolesAndPermissionsSeeder extends Seeder
             'view-reports',
         ]);
 
+        $salesManager->syncPermissions([
+            'create-sales-invoice',
+            'view-sales-invoices',
+            'update-sales-invoice',
+            'process-sales-return',
+            'record-customer-payment',
+            'create-coupon',
+            'manage-promotions',
+            'view-reports',
+        ]);
+
         $cashier->syncPermissions([
             'create-sales-invoice',
             'view-sales-invoices',
             'update-sales-invoice',
+            'process-sales-return',
+            'record-customer-payment',
+            'open-cashier-session',
+            'close-cashier-session',
             'return-sales-item',
             'view-reports',
         ]);
