@@ -6,6 +6,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use App\Models\ChartOfAccount;
 
 class ChartOfAccountsSeeder extends Seeder
 {
@@ -16,6 +17,9 @@ class ChartOfAccountsSeeder extends Seeder
     {
         // Disable foreign key constraints
         Schema::disableForeignKeyConstraints();
+
+        // Clear existing data
+        DB::table('chart_of_accounts')->truncate();
 
         $accounts = [
             [
@@ -548,9 +552,62 @@ class ChartOfAccountsSeeder extends Seeder
             ],
         ];
 
+        // Insert accounts first
         DB::table('chart_of_accounts')->insert($accounts);
+
+        // Calculate and update path and depth for all accounts
+        $this->calculatePathsAndDepths();
 
         // Re-enable foreign key constraints
         Schema::enableForeignKeyConstraints();
+    }
+
+    /**
+     * Calculate path and depth for all accounts recursively.
+     */
+    private function calculatePathsAndDepths(): void
+    {
+        $accounts = DB::table('chart_of_accounts')->orderBy('id')->get();
+
+        foreach ($accounts as $account) {
+            $this->updateAccountPathAndDepth($account->id);
+        }
+    }
+
+    /**
+     * Update path and depth for a single account.
+     */
+    private function updateAccountPathAndDepth(int $accountId): void
+    {
+        $account = DB::table('chart_of_accounts')->find($accountId);
+
+        if (!$account) {
+            return;
+        }
+
+        if ($account->parent_id === null) {
+            // Root account
+            DB::table('chart_of_accounts')
+                ->where('id', $accountId)
+                ->update([
+                    'path' => (string) $accountId,
+                    'depth' => 0
+                ]);
+        } else {
+            // Child account
+            $parent = DB::table('chart_of_accounts')->find($account->parent_id);
+
+            if ($parent) {
+                $path = $parent->path . ',' . $accountId;
+                $depth = $parent->depth + 1;
+
+                DB::table('chart_of_accounts')
+                    ->where('id', $accountId)
+                    ->update([
+                        'path' => $path,
+                        'depth' => $depth
+                    ]);
+            }
+        }
     }
 }

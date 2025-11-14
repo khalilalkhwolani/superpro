@@ -10,11 +10,13 @@ class StockTransferItem extends Model
     use HasFactory;
 
     protected $fillable = [
-        'transfer_id',
+        'notes',
         'product_id',
-        'variant_id',
         'quantity',
         'received_quantity',
+        'transfer_id',
+        'variant_id',
+        
     ];
 
     protected $casts = [

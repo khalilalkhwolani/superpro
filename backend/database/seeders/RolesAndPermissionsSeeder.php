@@ -11,6 +11,19 @@ class RolesAndPermissionsSeeder extends Seeder
 {
     public function run()
     {
+        // Ensure prerequisite data exists
+        $branch = \App\Models\Branch::firstOrCreate(
+            ['id' => 1], // Find by ID
+            [ // Or create with these details if not found
+                'code' => 'BR-HQ',
+                'name' => 'Headquarters',
+                'address' => 'Main Street, 123',
+                'phone' => '555-0100',
+                'email' => 'hq@example.com',
+                'is_active' => true,
+            ]
+        );
+
         // Create permissions
         $permissions = [
             'create-purchase-order',
@@ -23,11 +36,18 @@ class RolesAndPermissionsSeeder extends Seeder
             'update-sales-invoice',
             'delete-sales-invoice',
             'return-sales-item',
+            'view-inventory',
+            'manage-inventory-adjustments',
+            'manage-stock-transfers',
+            'manage-stocktake',
+            'complete-stocktake',
             'manage-inventory',
             'manage-users',
             'manage-roles',
             'view-reports',
             'manage-system-settings',
+            'manage-suppliers',
+            'manage-chart-of-accounts',
         ];
 
         foreach ($permissions as $permission) {
@@ -47,7 +67,13 @@ class RolesAndPermissionsSeeder extends Seeder
             'view-purchase-orders',
             'update-purchase-order',
             'receive-goods',
+            'view-inventory',
+            'manage-inventory-adjustments',
+            'manage-stock-transfers',
+            'manage-stocktake',
+            'complete-stocktake',
             'manage-inventory',
+            'manage-suppliers',
             'view-reports',
         ]);
 
@@ -67,7 +93,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'password_hash' => \Illuminate\Support\Facades\Hash::make('password'),
                 'full_name' => 'Super Administrator',
                 'phone' => '+966501234567',
-                'branch_id' => 1,
+                'branch_id' => $branch->id,
                 'is_active' => true,
             ]
         );
@@ -80,7 +106,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'password_hash' => \Illuminate\Support\Facades\Hash::make('password'),
                 'full_name' => 'Warehouse Manager',
                 'phone' => '+966507654321',
-                'branch_id' => 1,
+                'branch_id' => $branch->id,
                 'is_active' => true,
             ]
         );
@@ -93,7 +119,7 @@ class RolesAndPermissionsSeeder extends Seeder
                 'password_hash' => \Illuminate\Support\Facades\Hash::make('password'),
                 'full_name' => 'Cashier User',
                 'phone' => '+966509876543',
-                'branch_id' => 1,
+                'branch_id' => $branch->id,
                 'is_active' => true,
             ]
         );

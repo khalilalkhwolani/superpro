@@ -17,16 +17,28 @@ class Supplier extends Model
         'email',
         'phone',
         'address',
-        'tax_id',
+        'tax_number',
         'payment_terms',
-        'is_active',
+        'chart_of_account_id',
+        'status',
+        'created_by',
     ];
 
     protected $casts = [
-        'is_active' => 'boolean',
+        'status' => 'boolean',
     ];
 
     // Relationships
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function chartOfAccount()
+    {
+        return $this->belongsTo(ChartOfAccount::class, 'chart_of_account_id');
+    }
+
     public function supplierContacts()
     {
         return $this->hasMany(SupplierContact::class);
@@ -50,7 +62,7 @@ class Supplier extends Model
     // Scopes for active suppliers
     public function scopeActive($query)
     {
-        return $query->where('is_active', true);
+        return $query->where('status', true);
     }
 
     // Scope for searching by name or code

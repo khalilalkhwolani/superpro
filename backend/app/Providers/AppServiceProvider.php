@@ -22,6 +22,14 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(\App\Services\SalesInvoiceService::class, function ($app) {
             return new \App\Services\SalesInvoiceService($app->make(\App\Services\InventoryService::class));
         });
+
+        $this->app->singleton(\App\Services\InventoryAdjustmentService::class, function ($app) {
+            return new \App\Services\InventoryAdjustmentService($app->make(\App\Services\InventoryService::class));
+        });
+
+        $this->app->singleton(\App\Services\StockTransferService::class, function ($app) {
+            return new \App\Services\StockTransferService($app->make(\App\Services\InventoryService::class));
+        });
     }
 
     /**

@@ -16,6 +16,12 @@ use App\Http\Controllers\Api\PurchaseReturnController;
 use App\Http\Controllers\Api\SalesReturnController;
 use App\Http\Controllers\Api\SalesInvoiceController;
 use App\Http\Controllers\Api\SalesInvoiceItemController;
+use App\Http\Controllers\Api\InventoryController;
+use App\Http\Controllers\Api\InventoryAdjustmentController;
+use App\Http\Controllers\Api\StockTransferController;
+use App\Http\Controllers\Api\StocktakeController;
+use App\Http\Controllers\Api\SupplierController;
+use App\Http\Controllers\Api\ChartOfAccountController;
 
 /*
 |--------------------------------------------------------------------------
@@ -67,4 +73,22 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Sales invoice items route
     Route::post('sales-invoices/{salesInvoice}/items', [SalesInvoiceItemController::class, 'store'])->middleware('permission:create-sales-invoice');
+
+    // Inventory management routes
+    Route::apiResource('inventory', InventoryController::class)->only(['index'])->middleware('permission:view-inventory');
+    Route::apiResource('inventory-adjustments', InventoryAdjustmentController::class)->middleware('permission:manage-inventory-adjustments');
+    Route::apiResource('stock-transfers', StockTransferController::class)->middleware('permission:manage-stock-transfers');
+    Route::post('stock-transfers/{stockTransfer}/receive', [StockTransferController::class, 'receive'])->middleware('permission:manage-stock-transfers');
+
+    // Stocktake routes
+    Route::apiResource('stocktakes', StocktakeController::class)->middleware('permission:manage-stocktake');
+    Route::post('stocktakes/{stocktake}/record-count', [StocktakeController::class, 'recordCount'])->middleware('permission:manage-stocktake');
+    Route::post('stocktakes/{stocktake}/complete', [StocktakeController::class, 'complete'])->middleware('permission:complete-stocktake');
+
+    // Supplier routes
+    Route::apiResource('suppliers', SupplierController::class)->middleware('permission:manage-suppliers');
+
+    // Chart of Accounts routes
+    Route::get('chart-of-accounts/active', [ChartOfAccountController::class, 'active'])->middleware('permission:manage-chart-of-accounts');
+    Route::apiResource('chart-of-accounts', ChartOfAccountController::class)->middleware('permission:manage-chart-of-accounts');
 });

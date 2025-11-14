@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             ExpenseCategorySeeder::class,
             RolesAndPermissionsSeeder::class,
             BranchSeeder::class,
+            WarehouseSeeder::class,
             UserSeeder::class,
             UnitSeeder::class,
             CategorySeeder::class,
