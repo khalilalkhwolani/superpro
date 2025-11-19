@@ -23,10 +23,15 @@ class AppServiceProvider extends ServiceProvider
             return new \App\Services\PromotionsAndLoyaltyService();
         });
 
+        $this->app->singleton(\App\Services\JournalEntryService::class, function ($app) {
+            return new \App\Services\JournalEntryService();
+        });
+
         $this->app->singleton(\App\Services\SalesInvoiceService::class, function ($app) {
             return new \App\Services\SalesInvoiceService(
                 $app->make(\App\Services\InventoryService::class),
-                $app->make(\App\Services\PromotionsAndLoyaltyService::class)
+                $app->make(\App\Services\PromotionsAndLoyaltyService::class),
+                $app->make(\App\Services\JournalEntryService::class)
             );
         });
 
@@ -44,6 +49,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // \App\Models\ChartOfAccount::observe(\App\Observers\ChartOfAccountObserver::class);
     }
 }

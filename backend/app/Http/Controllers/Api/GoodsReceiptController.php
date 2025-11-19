@@ -4,18 +4,18 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\PurchaseOrder;
-use App\Services\InventoryService;
+use App\Services\GoodsReceiptService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class GoodsReceiptController extends Controller
 {
-    protected $inventoryService;
+    protected $goodsReceiptService;
 
-    public function __construct(InventoryService $inventoryService)
+    public function __construct(GoodsReceiptService $goodsReceiptService)
     {
-        $this->inventoryService = $inventoryService;
+        $this->goodsReceiptService = $goodsReceiptService;
     }
 
     public function store(Request $request)
@@ -44,15 +44,16 @@ class GoodsReceiptController extends Controller
 
         $user = Auth::user();
 
-        $this->inventoryService->receivePurchaseOrderItems(
-            $purchaseOrder,
-            $request->items,
-            $request->warehouse_id,
-            $user->id
-        );
+        $goodsReceipt = $this->goodsReceiptService->processGoodsReceipt([
+            'purchase_order_id' => $request->purchase_order_id,
+            'warehouse_id' => $request->warehouse_id,
+            'items' => $request->items,
+            'notes' => $request->notes ?? null,
+        ], $user->id);
 
         return response()->json([
-            'message' => 'Goods received successfully and inventory updated.'
+            'message' => 'Goods received successfully, inventory updated, and accounting entries created.',
+            'goods_receipt' => $goodsReceipt->load(['goodsReceiptItems.product', 'journalEntry'])
         ], 201);
     }
 }

@@ -36,6 +36,12 @@ class RolesAndPermissionsSeeder extends Seeder
             'update-sales-invoice',
             'delete-sales-invoice',
             'return-sales-item',
+            'process-sales-return',
+            'record-customer-payment',
+            'process-customer-payment',
+            'make-supplier-payment',
+            'open-cashier-session',
+            'close-cashier-session',
             'view-inventory',
             'manage-inventory-adjustments',
             'manage-stock-transfers',
@@ -47,6 +53,8 @@ class RolesAndPermissionsSeeder extends Seeder
             'view-reports',
             'manage-system-settings',
             'manage-suppliers',
+            'manage-chart-of-accounts',
+            'manage-journal-entries',
         ];
 
         foreach ($permissions as $permission) {
@@ -73,6 +81,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'complete-stocktake',
             'manage-inventory',
             'manage-suppliers',
+            'manage-journal-entries',
             'view-reports',
         ]);
 

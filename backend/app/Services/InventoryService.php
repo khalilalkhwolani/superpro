@@ -195,6 +195,72 @@ class InventoryService
         });
     }
 
+    /**
+     * Check if sufficient stock is available for the requested items
+     *
+     * @param array $items Array of items with product_id and quantity
+     * @param int $warehouseId
+     * @return bool
+     */
+    public function hasSufficientStock(array $items, int $warehouseId): bool
+    {
+        foreach ($items as $item) {
+            $productId = $item['product_id'];
+            $requestedQuantity = $item['quantity'];
+
+            // Get current inventory for this product in the warehouse
+            $inventory = Inventory::where('product_id', $productId)
+                ->where('warehouse_id', $warehouseId)
+                ->first();
+
+            // If no inventory record exists, treat as zero stock
+            $availableQuantity = $inventory ? $inventory->available_quantity : 0;
+
+            // Check if we have enough stock
+            if ($availableQuantity < $requestedQuantity) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Get list of items with insufficient stock
+     *
+     * @param array $items Array of items with product_id and quantity
+     * @param int $warehouseId
+     * @return array Array of insufficient items with product_id, available_quantity, and requested_quantity
+     */
+    public function getInsufficientStockItems(array $items, int $warehouseId): array
+    {
+        $insufficientItems = [];
+
+        foreach ($items as $item) {
+            $productId = $item['product_id'];
+            $requestedQuantity = $item['quantity'];
+
+            // Get current inventory for this product in the warehouse
+            $inventory = Inventory::where('product_id', $productId)
+                ->where('warehouse_id', $warehouseId)
+                ->first();
+
+            // If no inventory record exists, treat as zero stock
+            $availableQuantity = $inventory ? $inventory->available_quantity : 0;
+
+            // If insufficient stock, add to the list
+            if ($availableQuantity < $requestedQuantity) {
+                $insufficientItems[] = [
+                    'product_id' => $productId,
+                    'available_quantity' => $availableQuantity,
+                    'requested_quantity' => $requestedQuantity,
+                ];
+            }
+        }
+
+        return $insufficientItems;
+    }
+
     public function processAdjustment(Product $product, Warehouse $warehouse, float $adjustmentQuantity, string $adjustmentType, InventoryAdjustment $adjustment): void
     {
         // For adjustments, we directly adjust the inventory without checking current stock

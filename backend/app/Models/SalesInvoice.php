@@ -10,19 +10,21 @@ use Spatie\Activitylog\LogOptions;
 
 class SalesInvoice extends Model
 {
-    use HasFactory, SoftDeletes, LogsActivity;
+    use HasFactory, SoftDeletes; // Temporarily disabled LogsActivity
 
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
             ->logOnly(['invoice_number', 'customer_id', 'status', 'subtotal', 'grand_total', 'paid_amount'])
             ->logOnlyDirty()
-            ->dontSubmitEmptyLogs();
+            ->dontSubmitEmptyLogs()
+            ->dontLogIfAttributesChangedOnly(['journal_entry_id']);
     }
 
     protected $fillable = [
         'invoice_number',
         'branch_id',
+        'warehouse_id',
         'customer_id',
         'user_id',
         'cash_register_id',
@@ -38,6 +40,7 @@ class SalesInvoice extends Model
         'status',
         'source',
         'notes',
+        'journal_entry_id',
     ];
 
     protected $casts = [
@@ -61,6 +64,11 @@ class SalesInvoice extends Model
     public function branch()
     {
         return $this->belongsTo(Branch::class);
+    }
+
+    public function warehouse()
+    {
+        return $this->belongsTo(Warehouse::class);
     }
 
     public function customer()
@@ -96,6 +104,11 @@ class SalesInvoice extends Model
     public function receivables()
     {
         return $this->hasMany(Receivable::class, 'invoice_id');
+    }
+
+    public function journalEntry()
+    {
+        return $this->belongsTo(JournalEntry::class);
     }
 
     // Scopes for status

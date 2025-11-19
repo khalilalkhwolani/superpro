@@ -24,6 +24,7 @@ class Customer extends Model
         'loyalty_points',
         'is_active',
         'created_by',
+        'chart_of_account_id',
     ];
 
     protected $casts = [
@@ -83,6 +84,16 @@ class Customer extends Model
         return $this->belongsToMany(MarketingCampaign::class, 'campaign_audience', 'customer_id', 'campaign_id')
                     ->withPivot(['sent_at', 'opened_at', 'clicked_at', 'converted_at'])
                     ->withTimestamps();
+    }
+
+    public function chartOfAccount()
+    {
+        return $this->belongsTo(ChartOfAccount::class);
+    }
+
+    public function customerPayments()
+    {
+        return $this->hasMany(CustomerPayment::class);
     }
 
     // Scopes for customer types

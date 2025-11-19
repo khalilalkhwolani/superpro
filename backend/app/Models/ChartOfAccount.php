@@ -12,6 +12,7 @@ class ChartOfAccount extends Model
     protected $fillable = [
         'account_code',
         'account_name',
+        'system_name',
         'parent_id',
         'account_type',
         'account_category',

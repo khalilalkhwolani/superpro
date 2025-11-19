@@ -15,16 +15,20 @@ use App\Http\Controllers\Api\GoodsReceiptController;
 use App\Http\Controllers\Api\PurchaseReturnController;
 use App\Http\Controllers\Api\SalesReturnController;
 use App\Http\Controllers\Api\SalesInvoiceController;
-use App\Http\Controllers\Api\SalesInvoic<<<<<<< HEAD
-use use App\Http\Controllers\Api\InventoryController;
+use App\Http\Controllers\Api\SalesInvoiceItemController;
+use App\Http\Controllers\Api\InventoryController;
 use App\Http\Controllers\Api\InventoryAdjustmentController;
 use App\Http\Controllers\Api\StockTransferController;
 use App\Http\Controllers\Api\StocktakeController;
 use App\Http\Controllers\Api\SupplierController;
 use App\Http\Controllers\Api\ChartOfAccountController;
 use App\Http\Controllers\Api\CustomerPaymentController;
+use App\Http\Controllers\Api\SupplierPaymentController;
 use App\Http\Controllers\Api\CashierSessionController;
---------------------------------------------------------------
+use App\Http\Controllers\Api\JournalEntryController;
+
+/*
+|--------------------------------------------------------------------------
 | API Routes
 |--------------------------------------------------------------------------
 |
@@ -47,8 +51,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::apiResource('products', ProductController::class);
     Route::apiResource('customers', CustomerController::class);
-    Route::apiResource('purchase-orders', PurchaseOrderController::class)
-        ->only(['index', 'show'])
+    Route::apiResource('purchase-orders', PurchaseOrderController::class)->only(['index', 'show'])
         ->middleware(['permission:view-purchase-orders']);
 
     Route::apiResource('purchase-orders', PurchaseOrderController::class)
@@ -71,14 +74,17 @@ Route::middleware('auth:sanctum')->group(function () {
     // Sales return route
     Route::post('sales-returns', [SalesReturnController::class, 'store'])->middleware('permission:process-sales-return');
 
-    // Customer payment route
-    Route::post('customer-payments', [CustomerPaymentController::class, 'store'])->middleware('permission:record-customer-payment');
+    // Customer payment routes
+    Route::apiResource('customer-payments', CustomerPaymentController::class)->only(['index', 'show'])->middleware('permission:record-customer-payment');
+    Route::post('customer-payments', [CustomerPaymentController::class, 'store'])->middleware('permission:process-customer-payment');
+    Route::get('customers/{customer}/balance', [CustomerPaymentController::class, 'getBalance'])->middleware('permission:record-customer-payment');
+
+    // Supplier payment route
+    Route::post('supplier-payments', [SupplierPaymentController::class, 'store'])->middleware('permission:make-supplier-payment');
 
     // Cashier session routes
     Route::post('cashier-sessions/open', [CashierSessionController::class, 'openSession'])->middleware('permission:open-cashier-session');
     Route::post('cashier-sessions/{cashSession}/close', [CashierSessionController::class, 'closeSession'])->middleware('permission:close-cashier-session');
-troller::class, 'store'])->middleware('permission:return-sales-item');
-store'])->middleware('permission:return-sales-item');
 
     // Sales invoice items route
     Route::post('sales-invoices/{salesInvoice}/items', [SalesInvoiceItemController::class, 'store'])->middleware('permission:create-sales-invoice');
@@ -95,10 +101,13 @@ store'])->middleware('permission:return-sales-item');
     Route::post('stocktakes/{stocktake}/complete', [StocktakeController::class, 'complete'])->middleware('permission:complete-stocktake');
 
     // Supplier routes
-    Route::apiResource('suppliers', SupplierControlle
+    Route::apiResource('suppliers', SupplierController::class)->middleware('permission:manage-suppliers');
+
     // Chart of Accounts routes
     Route::get('chart-of-accounts/active', [ChartOfAccountController::class, 'active'])->middleware('permission:manage-chart-of-accounts');
     Route::apiResource('chart-of-accounts', ChartOfAccountController::class)->middleware('permission:manage-chart-of-accounts');
-)->
-ddleware('permission:manage-chart-of-accounts');
+
+    // Journal Entries routes
+    Route::apiResource('journal-entries', JournalEntryController::class)->middleware('permission:manage-journal-entries');
 });
+ 
