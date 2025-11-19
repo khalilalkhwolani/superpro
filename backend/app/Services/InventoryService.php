@@ -8,6 +8,9 @@ use App\Models\SalesInvoice;
 use App\Models\SalesInvoiceItem;
 use App\Models\Inventory;
 use App\Models\InventoryMovement;
+use App\Models\InventoryAdjustment;
+use App\Models\Product;
+use App\Models\Warehouse;
 use App\Models\User;
 use App\Services\PurchaseOrderService;
 use Illuminate\Support\Facades\DB;
@@ -22,7 +25,7 @@ class InventoryService
         $this->purchaseOrderService = $purchaseOrderService;
     }
 
-    private function adjustInventory(int $productId, int $warehouseId, float $quantity, string $movementType, float $costPrice, int $referenceId, string $referenceType, int $userId, ?string $notes = null): void
+    public function adjustInventory(int $productId, int $warehouseId, float $quantity, string $movementType, float $costPrice, int $referenceId, string $referenceType, int $userId, ?string $notes = null): void
     {
         // Update inventory quantity
         $inventory = Inventory::updateOrCreate(
@@ -190,6 +193,89 @@ class InventoryService
                 );
             }
         });
+    }
+
+    /**
+     * Check if sufficient stock is available for the requested items
+     *
+     * @param array $items Array of items with product_id and quantity
+     * @param int $warehouseId
+     * @return bool
+     */
+    public function hasSufficientStock(array $items, int $warehouseId): bool
+    {
+        foreach ($items as $item) {
+            $productId = $item['product_id'];
+            $requestedQuantity = $item['quantity'];
+
+            // Get current inventory for this product in the warehouse
+            $inventory = Inventory::where('product_id', $productId)
+                ->where('warehouse_id', $warehouseId)
+                ->first();
+
+            // If no inventory record exists, treat as zero stock
+            $availableQuantity = $inventory ? $inventory->available_quantity : 0;
+
+            // Check if we have enough stock
+            if ($availableQuantity < $requestedQuantity) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Get list of items with insufficient stock
+     *
+     * @param array $items Array of items with product_id and quantity
+     * @param int $warehouseId
+     * @return array Array of insufficient items with product_id, available_quantity, and requested_quantity
+     */
+    public function getInsufficientStockItems(array $items, int $warehouseId): array
+    {
+        $insufficientItems = [];
+
+        foreach ($items as $item) {
+            $productId = $item['product_id'];
+            $requestedQuantity = $item['quantity'];
+
+            // Get current inventory for this product in the warehouse
+            $inventory = Inventory::where('product_id', $productId)
+                ->where('warehouse_id', $warehouseId)
+                ->first();
+
+            // If no inventory record exists, treat as zero stock
+            $availableQuantity = $inventory ? $inventory->available_quantity : 0;
+
+            // If insufficient stock, add to the list
+            if ($availableQuantity < $requestedQuantity) {
+                $insufficientItems[] = [
+                    'product_id' => $productId,
+                    'available_quantity' => $availableQuantity,
+                    'requested_quantity' => $requestedQuantity,
+                ];
+            }
+        }
+
+        return $insufficientItems;
+    }
+
+    public function processAdjustment(Product $product, Warehouse $warehouse, float $adjustmentQuantity, string $adjustmentType, InventoryAdjustment $adjustment): void
+    {
+        // For adjustments, we directly adjust the inventory without checking current stock
+        // since adjustments are meant to correct discrepancies
+        $this->adjustInventory(
+            $product->id,
+            $warehouse->id,
+            $adjustmentQuantity,
+            'adjustment',
+            0, // No cost price for adjustments
+            $adjustment->id,
+            'inventory_adjustment',
+            $adjustment->created_by,
+            "Adjustment: {$adjustmentType} of {$adjustmentQuantity} units"
+        );
     }
 
     private function updatePurchaseOrderStatus(PurchaseOrder $purchaseOrder): void

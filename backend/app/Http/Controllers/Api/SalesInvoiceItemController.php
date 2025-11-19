@@ -63,7 +63,7 @@ class SalesInvoiceItemController extends Controller
         $warehouseId = $salesInvoice->warehouse_id ?? 1;
 
         $user = Auth::user();
-        $this->salesInvoiceService->addItemsToInvoice($salesInvoice, $items, $warehouseId, $user->id);
+        $this->salesInvoiceService->addItemsToInvoiceInternal($salesInvoice, $items, $warehouseId, $user->id);
 
         $item = $salesInvoice->salesInvoiceItems()->latest()->first();
 

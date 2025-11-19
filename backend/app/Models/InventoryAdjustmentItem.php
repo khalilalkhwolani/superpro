@@ -14,14 +14,14 @@ class InventoryAdjustmentItem extends Model
         'product_id',
         'variant_id',
         'current_quantity',
-        'new_quantity',
+        'adjusted_quantity',
         'adjustment_quantity',
         'reason',
     ];
 
     protected $casts = [
         'current_quantity' => 'decimal:4',
-        'new_quantity' => 'decimal:4',
+        'adjusted_quantity' => 'decimal:4',
         'adjustment_quantity' => 'decimal:4',
     ];
 

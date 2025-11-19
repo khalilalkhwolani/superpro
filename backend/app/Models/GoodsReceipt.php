@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\JournalEntry;
 
 class GoodsReceipt extends Model
 {
@@ -19,6 +20,7 @@ class GoodsReceipt extends Model
         'receipt_date',
         'status',
         'notes',
+        'journal_entry_id',
     ];
 
     protected $casts = [
@@ -54,6 +56,11 @@ class GoodsReceipt extends Model
     public function goodsReceiptItems()
     {
         return $this->hasMany(GoodsReceiptItem::class, 'receipt_id');
+    }
+
+    public function journalEntry()
+    {
+        return $this->belongsTo(JournalEntry::class);
     }
 
     // Scopes for status

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('account_id')->constrained('chart_of_accounts')->onDelete('cascade');
             $table->foreignId('currency_id')->constrained('currencies')->onDelete('cascade');
             $table->decimal('balance', 18, 4)->default(0.0000);
-            $table->timestamp('last_updated')->default(DB::raw('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'));
+            $table->timestamp('last_updated')->useCurrent();
             $table->primary(['account_id', 'currency_id']);
             $table->comment('أرصدة الحسابات (ChartOfAccounts.tsx)');
         });

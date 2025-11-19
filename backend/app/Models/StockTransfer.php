@@ -10,14 +10,15 @@ class StockTransfer extends Model
     use HasFactory;
 
     protected $fillable = [
-        'transfer_number',
         'from_warehouse_id',
+        'notes',
+        'received_at',
+        'received_by',
+        'requested_by',
+        'status',
         'to_warehouse_id',
         'transfer_date',
-        'status',
-        'notes',
-        'created_by',
-        'received_by',
+        'transfer_number',
     ];
 
     protected $casts = [
@@ -35,9 +36,9 @@ class StockTransfer extends Model
         return $this->belongsTo(Warehouse::class, 'to_warehouse_id');
     }
 
-    public function creator()
+    public function requester()
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(User::class, 'requested_by');
     }
 
     public function receiver()

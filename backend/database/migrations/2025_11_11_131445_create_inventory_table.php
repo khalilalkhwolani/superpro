@@ -20,7 +20,7 @@ return new class extends Migration
             $table->decimal('quantity', 15, 4)->default(0);
             $table->decimal('reserved_quantity', 15, 4)->default(0);
             $table->decimal('available_quantity', 15, 4)->storedAs('quantity - reserved_quantity');
-            $table->timestamp('last_updated')->default(DB::raw('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'));
+            $table->timestamp('last_updated')->useCurrent();
             $table->timestamps();
 
             $table->unique(['product_id', 'variant_id', 'warehouse_id']);

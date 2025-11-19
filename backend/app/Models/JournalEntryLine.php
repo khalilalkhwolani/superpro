@@ -9,6 +9,8 @@ class JournalEntryLine extends Model
 {
     use HasFactory;
 
+    public $timestamps = false;
+
     protected $fillable = [
         'entry_id',
         'account_id',
