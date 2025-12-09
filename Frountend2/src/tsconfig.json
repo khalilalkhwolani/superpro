@@ -1,0 +1,78 @@
+{
+  "compilerOptions": {
+    // ============================================
+    // TARGET & MODULE
+    // ============================================
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    
+    // ============================================
+    // JSX
+    // ============================================
+    "jsx": "react-jsx",
+    
+    // ============================================
+    // PATH ALIASES (@/ for src)
+    // ============================================
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/shared/*": ["./src/shared/*"],
+      "@/features/*": ["./src/features/*"],
+      "@/app/*": ["./src/app/*"],
+      "@/components/*": ["./components/*"]
+    },
+    
+    // ============================================
+    // TYPE CHECKING
+    // ============================================
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+    
+    // ============================================
+    // EMIT
+    // ============================================
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    
+    // ============================================
+    // INTEROP
+    // ============================================
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    
+    // ============================================
+    // SKIP LIB CHECK
+    // ============================================
+    "skipLibCheck": true
+  },
+  
+  "include": [
+    "src",
+    "components"
+  ],
+  
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build"
+  ],
+  
+  "references": [
+    { "path": "./tsconfig.node.json" }
+  ]
+}
