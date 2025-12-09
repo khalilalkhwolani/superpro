@@ -1,0 +1,170 @@
+config:
+  target: 'http://localhost:8000'
+  phases:
+    # Quick ramp-up to stress levels
+    - duration: 30
+      arrivalRate: 100
+      rampTo: 2000
+      name: "Rapid Stress Ramp-up"
+
+    # Extreme stress testing
+    - duration: 180
+      arrivalRate: 2000
+      name: "Extreme Stress Load"
+
+    # Recovery testing
+    - duration: 60
+      arrivalRate: 500
+      name: "Recovery Phase"
+
+  defaults:
+    headers:
+      Content-Type: 'application/json'
+      Accept: 'application/json'
+      Authorization: "Bearer {{ apiToken }}"
+
+  variables:
+    apiToken: 'your-stress-test-token'
+
+scenarios:
+  # Database stress scenario
+  - name: "Database Stress Test"
+    weight: 40
+    flow:
+      - post:
+          url: "/api/sales/invoices"
+          json:
+            customer_id: "{{ randomInt(1, 1000) }}"
+            invoice_number: "DB-STRESS-{{ $uuid }}"
+            invoice_date: "{{ $randomDateRecent }}"
+            due_date: "{{ $randomDateFuture }}"
+            branch_id: 1
+            warehouse_id: 1
+            items:
+              - product_id: "{{ randomInt(1, 500) }}"
+                quantity: "{{ randomInt(1, 20) }}"
+                unit_price: "{{ randomInt(100, 5000) }}"
+                cost_price: "{{ randomInt(50, 2500) }}"
+              - product_id: "{{ randomInt(1, 500) }}"
+                quantity: "{{ randomInt(1, 15) }}"
+                unit_price: "{{ randomInt(50, 2000) }}"
+                cost_price: "{{ randomInt(25, 1000) }}"
+            tax_rate: 15
+            discount_rate: "{{ randomInt(0, 10) }}"
+            notes: "Database stress test invoice with multiple items"
+          expect:
+            - statusCode: 201
+
+      - get:
+          url: "/api/sales/invoices?per_page=100&include=customer,items"
+          expect:
+            - statusCode: 200
+
+  # Memory stress scenario
+  - name: "Memory Stress Test"
+    weight: 30
+    flow:
+      - post:
+          url: "/api/inventory/bulk-adjustment"
+          json:
+            adjustments: "{{ $randomBulkAdjustments }}"
+          expect:
+            - statusCode: 201
+
+      - get:
+          url: "/api/inventory/items?per_page=500&include=product,warehouse,stock_movements"
+          expect:
+            - statusCode: 200
+
+      - get:
+          url: "/api/reports/inventory?start_date=2024-01-01&end_date=2024-12-31&include_details=true"
+          expect:
+            - statusCode: 200
+
+  # API rate limiting stress
+  - name: "Rate Limiting Stress Test"
+    weight: 20
+    flow:
+      - get:
+          url: "/api/dashboard/metrics"
+          expect:
+            - statusCode: [200, 429]  # Accept both success and rate limited
+
+      - get:
+          url: "/api/dashboard/metrics"
+          expect:
+            - statusCode: [200, 429]
+
+      - get:
+          url: "/api/dashboard/metrics"
+          expect:
+            - statusCode: [200, 429]
+
+      - think: 1
+
+  # Complex query stress
+  - name: "Complex Query Stress Test"
+    weight: 10
+    flow:
+      - get:
+          url: "/api/reports/financial?start_date=2024-01-01&end_date=2024-12-31&group_by=month&include_tax=true&include_discounts=true"
+          expect:
+            - statusCode: 200
+
+      - get:
+          url: "/api/analytics/customer-lifetime-value?period=12&min_orders=5"
+          expect:
+            - statusCode: 200
+
+      - get:
+          url: "/api/analytics/product-performance?start_date=2024-01-01&end_date=2024-12-31&sort_by=revenue&limit=100"
+          expect:
+            - statusCode: 200
+
+# Custom functions for generating test data
+functions:
+  randomBulkAdjustments:
+    - function: "generateBulkAdjustments"
+      arguments:
+        count: 50
+
+# Before/after hooks
+before:
+  - get:
+      url: "/sanctum/csrf-cookie"
+      capture:
+        cookie: "XSRF-TOKEN"
+        as: "csrf_token"
+
+after:
+  - log: "Stress test completed"
+
+# Strict performance requirements for stress testing
+ensure:
+  p95:
+    response_time: 5000  # Allow higher latency under stress
+  p99:
+    response_time: 10000
+  thresholds:
+    http.response_time.p95: 5000
+    http.response_time.p99: 10000
+    http.request_rate: 1500  # Minimum 1500 RPS under stress
+    errors.ETIMEDOUT: 5      # Allow up to 5% timeouts under stress
+    errors.ECONNREFUSED: 2   # Allow some connection issues
+
+# Advanced plugins
+plugins:
+  artillery-plugin-expect: {}
+  artillery-plugin-metrics-by-endpoint: {}
+  artillery-plugin-publish-metrics: {}
+
+# Custom reporters
+reporting:
+  - module: 'artillery-plugin-metrics-by-endpoint'
+    options:
+      outputFormat: 'json'
+      includeOnlySuccessfulRequests: false
+
+  - module: 'artillery-plugin-publish-metrics'
+    options:
+      target: 'influxdb://localhost:8086/artillery_stress_test'

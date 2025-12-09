@@ -15,7 +15,7 @@ return [
     |
     */
 
-    'default' => env('CACHE_STORE', 'database'),
+    'default' => env('CACHE_STORE', 'redis'),
 
     /*
     |--------------------------------------------------------------------------
@@ -94,8 +94,17 @@ return [
         'failover' => [
             'driver' => 'failover',
             'stores' => [
+                'redis',
                 'database',
-                'array',
+            ],
+        ],
+
+        // Multi-level cache store for advanced caching strategies
+        'multilevel' => [
+            'driver' => 'failover',
+            'stores' => [
+                'redis',      // Primary: Fast in-memory cache
+                'database',   // Secondary: Persistent database cache
             ],
         ],
 

@@ -1,0 +1,183 @@
+config:
+  target: 'http://localhost:8000'
+  phases:
+    # Warm-up phase
+    - duration: 60
+      arrivalRate: 10
+      name: "Warm-up"
+
+    # Load testing phase - ramp up to 1000+ requests/second
+    - duration: 300
+      arrivalRate: 50
+      rampTo: 1000
+      name: "Load Testing Ramp-up"
+
+    # Sustained high load
+    - duration: 600
+      arrivalRate: 1000
+      name: "Sustained High Load"
+
+    # Stress testing - extreme load
+    - duration: 120
+      arrivalRate: 1500
+      name: "Stress Testing"
+
+  defaults:
+    headers:
+      Content-Type: 'application/json'
+      Accept: 'application/json'
+
+  # Environment variables for authentication
+  variables:
+    baseUrl: 'http://localhost:8000'
+    apiToken: 'your-api-token-here'  # Replace with actual token
+
+scenarios:
+  # Load testing scenario - simulates real user behavior
+  - name: "ERP Load Testing"
+    weight: 70
+    flow:
+      - get:
+          url: "/api/dashboard/metrics"
+          headers:
+            Authorization: "Bearer {{ apiToken }}"
+          expect:
+            - statusCode: 200
+          capture:
+            json: "$.data"
+            as: "dashboard_data"
+
+      - think: 2  # Simulate user thinking time
+
+      - get:
+          url: "/api/sales/invoices?per_page=20"
+          headers:
+            Authorization: "Bearer {{ apiToken }}"
+          expect:
+            - statusCode: 200
+
+      - think: 3
+
+      - get:
+          url: "/api/inventory/items?per_page=50"
+          headers:
+            Authorization: "Bearer {{ apiToken }}"
+          expect:
+            - statusCode: 200
+
+      - think: 2
+
+      - get:
+          url: "/api/customers?per_page=25"
+          headers:
+            Authorization: "Bearer {{ apiToken }}"
+          expect:
+            - statusCode: 200
+
+  # Stress testing scenario - high-intensity operations
+  - name: "ERP Stress Testing"
+    weight: 20
+    flow:
+      - post:
+          url: "/api/sales/invoices"
+          headers:
+            Authorization: "Bearer {{ apiToken }}"
+          json:
+            customer_id: "{{ randomInt(1, 1000) }}"
+            invoice_number: "STRESS-{{ $uuid }}"
+            invoice_date: "{{ $randomDateRecent }}"
+            due_date: "{{ $randomDateFuture }}"
+            branch_id: 1
+            warehouse_id: 1
+            items:
+              - product_id: "{{ randomInt(1, 500) }}"
+                quantity: "{{ randomInt(1, 10) }}"
+                unit_price: "{{ randomInt(10, 1000) }}"
+                cost_price: "{{ randomInt(5, 500) }}"
+            tax_rate: 15
+            discount_rate: 0
+            notes: "Stress test invoice"
+          expect:
+            - statusCode: 201
+
+      - think: 1
+
+      - post:
+          url: "/api/inventory/adjustments"
+          headers:
+            Authorization: "Bearer {{ apiToken }}"
+          json:
+            product_id: "{{ randomInt(1, 500) }}"
+            warehouse_id: 1
+            quantity: "{{ randomInt(-5, 5) }}"
+            type: "adjustment"
+            reason: "Stress test adjustment"
+          expect:
+            - statusCode: 201
+
+  # Endurance testing scenario - sustained moderate load
+  - name: "ERP Endurance Testing"
+    weight: 10
+    flow:
+      - get:
+          url: "/api/reports/financial?start_date=2024-01-01&end_date=2024-12-31"
+          headers:
+            Authorization: "Bearer {{ apiToken }}"
+          expect:
+            - statusCode: 200
+
+      - think: 5
+
+      - get:
+          url: "/api/dashboard/metrics"
+          headers:
+            Authorization: "Bearer {{ apiToken }}"
+          expect:
+            - statusCode: 200
+
+      - think: 10  # Longer think time for endurance testing
+
+# Performance thresholds and assertions
+ensure:
+  p95:
+    response_time: 1000  # 95th percentile response time < 1 second
+  p99:
+    response_time: 2000  # 99th percentile response time < 2 seconds
+  thresholds:
+    http.response_time.p95: 1000
+    http.response_time.p99: 2000
+    http.request_rate: 800  # Minimum 800 requests/second
+    errors.ETIMEDOUT: 1     # Max 1% timeout errors
+    errors.ECONNREFUSED: 0  # No connection refused errors
+
+# Plugins for enhanced monitoring
+plugins:
+  metrics-by-endpoint: {}
+  ensure: {}
+
+# Reporting configuration
+reporting:
+  - module: 'artillery-plugin-metrics-by-endpoint'
+    options:
+      outputFormat: 'json'
+      metrics:
+        - response_time
+        - request_rate
+        - error_rate
+
+# Environment-specific configurations
+environments:
+  development:
+    target: 'http://localhost:8000'
+    variables:
+      apiToken: 'dev-token'
+
+  staging:
+    target: 'https://api-staging.erp-system.com'
+    variables:
+      apiToken: 'staging-token'
+
+  production:
+    target: 'https://api.erp-system.com'
+    variables:
+      apiToken: 'prod-token'

@@ -530,7 +530,7 @@ CREATE TABLE `sales_invoices` (
 
 CREATE TABLE `sales_invoice_items` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `invoice_id` BIGINT UNSIGNED NOT NULL,
+    `sales_invoice_id` BIGINT UNSIGNED NOT NULL,
     `product_id` BIGINT UNSIGNED NOT NULL,
     `variant_id` BIGINT UNSIGNED NULL,
     `quantity` DECIMAL(15, 4) NOT NULL,
@@ -543,7 +543,7 @@ CREATE TABLE `sales_invoice_items` (
     `cost_price` DECIMAL(15, 4) NOT NULL DEFAULT 0,
     `profit` DECIMAL(15, 4) GENERATED ALWAYS AS ((total - (quantity * cost_price))) STORED,
     PRIMARY KEY (`id`),
-    FOREIGN KEY (`invoice_id`) REFERENCES `sales_invoices`(`id`) ON DELETE CASCADE,
+    FOREIGN KEY (`sales_invoice_id`) REFERENCES `sales_invoices`(`id`) ON DELETE CASCADE,
     FOREIGN KEY (`product_id`) REFERENCES `products`(`id`) ON DELETE RESTRICT,
     FOREIGN KEY (`variant_id`) REFERENCES `product_variants`(`id`) ON DELETE SET NULL,
     INDEX `idx_invoice_item_product` (`product_id`, `variant_id`)
@@ -551,13 +551,13 @@ CREATE TABLE `sales_invoice_items` (
 
 CREATE TABLE `sales_invoice_promotions` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `invoice_id` BIGINT UNSIGNED NOT NULL,
+    `sales_invoice_id` BIGINT UNSIGNED NOT NULL,
     `promotion_id` BIGINT UNSIGNED NOT NULL,
     `discount_amount` DECIMAL(15, 2) NOT NULL,
     PRIMARY KEY (`id`),
-    FOREIGN KEY (`invoice_id`) REFERENCES `sales_invoices`(`id`) ON DELETE CASCADE,
+    FOREIGN KEY (`sales_invoice_id`) REFERENCES `sales_invoices`(`id`) ON DELETE CASCADE,
     FOREIGN KEY (`promotion_id`) REFERENCES `promotions`(`id`) ON DELETE RESTRICT,
-    INDEX `idx_invoice_promotion` (`invoice_id`, `promotion_id`)
+    INDEX `idx_invoice_promotion` (`sales_invoice_id`, `promotion_id`)
 ) COMMENT='العروض المطبقة على الفواتير (SalesLog.tsx)';
 
 -- نقطة البيع (التعديل 5: توحيد الصناديق، التعديل 6: جرد الكاشير)
@@ -917,7 +917,7 @@ CREATE TABLE `expenses` (
 CREATE TABLE `receivables` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `customer_id` BIGINT UNSIGNED NOT NULL,
-    `invoice_id` BIGINT UNSIGNED NOT NULL,
+    `sales_invoice_id` BIGINT UNSIGNED NOT NULL,
     `amount` DECIMAL(15, 2) NOT NULL,
     `paid_amount` DECIMAL(15, 2) NOT NULL DEFAULT 0,
     `due_amount` DECIMAL(15, 2) GENERATED ALWAYS AS (amount - paid_amount) STORED,
@@ -928,7 +928,7 @@ CREATE TABLE `receivables` (
     `notes` TEXT NULL,
     PRIMARY KEY (`id`),
     FOREIGN KEY (`customer_id`) REFERENCES `customers`(`id`) ON DELETE CASCADE,
-    FOREIGN KEY (`invoice_id`) REFERENCES `sales_invoices`(`id`) ON DELETE CASCADE,
+    FOREIGN KEY (`sales_invoice_id`) REFERENCES `sales_invoices`(`id`) ON DELETE CASCADE,
     INDEX `idx_receivable_customer` (`customer_id`),
     INDEX `idx_receivable_due_date` (`due_date`),
     INDEX `idx_receivable_status` (`status`)

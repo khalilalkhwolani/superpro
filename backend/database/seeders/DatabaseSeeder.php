@@ -16,20 +16,11 @@ class DatabaseSeeder extends Seeder
 
         // Seed in dependency order
         $this->call([
-            CurrencySeeder::class,
+            UserRoleSeeder::class,
             ChartOfAccountsSeeder::class,
-            ExpenseCategorySeeder::class,
-            BranchSeeder::class,
-            WarehouseSeeder::class,
-            RolesAndPermissionsSeeder::class,
-            UserSeeder::class,
-            UnitSeeder::class,
-            CategorySeeder::class,
-            ProductSeeder::class,
-            InventorySeeder::class,
-            CustomerSeeder::class,
-            SupplierSeeder::class,
-            TransactionsSeeder::class,
+            InventoryFoundationSeeder::class,
+            PartySeeder::class,
+            TransactionSeeder::class,
         ]);
 
         // Re-enable foreign key constraints

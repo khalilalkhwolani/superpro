@@ -27,8 +27,8 @@ class PurchaseOrderItemFactory extends Factory
 
         return [
             'order_id' => \App\Models\PurchaseOrder::factory(),
-            'product_id' => \App\Models\Product::inRandomOrder()->first() ?? \App\Models\Product::factory(),
-            'variant_id' => fake()->optional(0.2)->randomElement(\App\Models\ProductVariant::pluck('id')->toArray()),
+            'product_id' => \App\Domains\Inventory\Models\Product::inRandomOrder()->first() ?? \App\Domains\Inventory\Models\Product::factory(),
+            'variant_id' => fake()->optional(0.2)->randomElement(\App\Domains\Inventory\Models\ProductVariant::pluck('id')->toArray()),
             'quantity' => $quantity,
             'received_quantity' => fake()->numberBetween(0, $quantity),
             'unit_price' => $unitPrice,

@@ -5,7 +5,7 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\ProductVariant>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Domains\Inventory\Models\ProductVariant>
  */
 class ProductVariantFactory extends Factory
 {
@@ -33,7 +33,7 @@ class ProductVariantFactory extends Factory
         }
 
         return [
-            'product_id' => \App\Models\Product::factory(),
+            'product_id' => \App\Domains\Inventory\Models\Product::factory(),
             'sku' => fake()->unique()->bothify('VAR-#####'),
             'attributes' => json_encode($attributes),
             'is_active' => fake()->boolean(90), // 90% chance of being active

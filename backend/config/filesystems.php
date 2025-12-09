@@ -60,6 +60,47 @@ return [
             'report' => false,
         ],
 
+        'backups' => [
+            'driver' => 'local',
+            'root' => storage_path('backups'),
+            'throw' => false,
+            'report' => false,
+        ],
+
+        'secure_backups' => [
+            'driver' => 'local',
+            'root' => storage_path('secure_backups'),
+            'throw' => false,
+            'report' => false,
+        ],
+
+        'backup_s3' => [
+            'driver' => 's3',
+            'key' => env('BACKUP_AWS_ACCESS_KEY_ID', env('AWS_ACCESS_KEY_ID')),
+            'secret' => env('BACKUP_AWS_SECRET_ACCESS_KEY', env('AWS_SECRET_ACCESS_KEY')),
+            'region' => env('BACKUP_AWS_DEFAULT_REGION', env('AWS_DEFAULT_REGION', 'us-east-1')),
+            'bucket' => env('BACKUP_AWS_BUCKET'),
+            'url' => env('BACKUP_AWS_URL'),
+            'endpoint' => env('BACKUP_AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('BACKUP_AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'throw' => false,
+            'report' => false,
+        ],
+
+        'backup_ftp' => [
+            'driver' => 'ftp',
+            'host' => env('BACKUP_FTP_HOST'),
+            'username' => env('BACKUP_FTP_USERNAME'),
+            'password' => env('BACKUP_FTP_PASSWORD'),
+            'port' => env('BACKUP_FTP_PORT', 21),
+            'root' => env('BACKUP_FTP_ROOT', '/'),
+            'passive' => env('BACKUP_FTP_PASSIVE', true),
+            'ssl' => env('BACKUP_FTP_SSL', true),
+            'timeout' => env('BACKUP_FTP_TIMEOUT', 30),
+            'throw' => false,
+            'report' => false,
+        ],
+
     ],
 
     /*

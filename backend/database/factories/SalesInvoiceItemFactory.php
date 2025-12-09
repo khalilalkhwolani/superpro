@@ -1,11 +1,12 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Domains\Sales\Models;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Domains\Sales\Models\SalesInvoiceItem;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\SalesInvoiceItem>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Domains\Sales\Models\SalesInvoiceItem>
  */
 class SalesInvoiceItemFactory extends Factory
 {
@@ -26,15 +27,12 @@ class SalesInvoiceItemFactory extends Factory
         $total = ($unitPrice * $quantity) - $discountAmount + $taxAmount;
 
         return [
-            'invoice_id' => \App\Models\SalesInvoice::factory(),
-            'product_id' => \App\Models\Product::inRandomOrder()->first() ?? \App\Models\Product::factory(),
-            'variant_id' => fake()->optional(0.2)->randomElement(\App\Models\ProductVariant::pluck('id')->toArray()),
+            'sales_invoice_id' => \App\Domains\Sales\Models\SalesInvoice::factory(),
+            'product_id' => \App\Domains\Inventory\Models\Product::inRandomOrder()->first() ?? \App\Domains\Inventory\Models\Product::factory(),
+            'variant_id' => fake()->optional(0.2)->randomElement(\App\Domains\Inventory\Models\ProductVariant::pluck('id')->toArray()),
             'quantity' => $quantity,
             'unit_price' => $unitPrice,
-            'discount_percent' => $discountPercent,
             'discount_amount' => $discountAmount,
-            'tax_percent' => $taxPercent,
-            'tax_amount' => $taxAmount,
             'total' => $total,
             'cost_price' => fake()->randomFloat(2, 1, $unitPrice),
         ];

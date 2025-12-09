@@ -2,8 +2,8 @@
 
 namespace App\Actions;
 
-use App\Models\Inventory;
-use App\Models\InventoryMovement;
+use App\Domains\Inventory\Models\Inventory;
+use App\Domains\Inventory\Models\InventoryMovement;
 use Illuminate\Support\Facades\DB;
 
 class AdjustInventoryAction

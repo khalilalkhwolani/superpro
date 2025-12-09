@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('sales_invoice_promotions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('invoice_id')->constrained('sales_invoices')->onDelete('cascade');
+            $table->foreignId('sales_invoice_id')->constrained('sales_invoices')->onDelete('cascade');
             $table->foreignId('promotion_id')->constrained('promotions')->onDelete('restrict');
             $table->decimal('discount_amount', 15, 2);
             $table->timestamps();
 
-            $table->index(['invoice_id', 'promotion_id']);
+            $table->index(['sales_invoice_id', 'promotion_id']);
             $table->comment('العروض المطبقة على الفواتير (SalesLog.tsx)');
         });
     }

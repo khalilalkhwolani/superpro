@@ -21,9 +21,11 @@ return new class extends Migration
             $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('restrict');
             $table->foreignId('user_id')->constrained('users')->onDelete('restrict');
             $table->datetime('receipt_date')->default(DB::raw('CURRENT_TIMESTAMP'));
-            $table->enum('status', ['draft', 'completed', 'cancelled'])->default('draft');
+            $table->decimal('total_amount', 15, 2)->default(0);
+            $table->enum('status', ['draft', 'received', 'completed', 'cancelled'])->default('draft');
             $table->text('notes')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
             $table->index('receipt_number');
             $table->index('purchase_order_id');

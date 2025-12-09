@@ -37,6 +37,7 @@ import UsersRoles from "./components/UsersRoles";
 import Taxes from "./components/Taxes";
 import Branches from "./components/Branches";
 import SystemSettings from "./components/SystemSettings";
+import JournalVouchers from "./components/JournalVouchers";
 import Login from "./components/Login";
 import Sidebar from "./components/Sidebar";
 
@@ -146,7 +147,7 @@ export default function App() {
       case "branches-warehouses":
         return <Branches />;
       case "journal-vouchers":
-        return <div className="p-6 bg-[#f4f6f8] min-h-screen" dir="rtl"><h1 className="text-[#5B21B6]">📒 القيود اليومية</h1><p className="text-gray-600 mt-2">قريباً...</p></div>;
+        return <JournalVouchers />;
       case "payment-vouchers":
         return <div className="p-6 bg-[#f4f6f8] min-h-screen" dir="rtl"><h1 className="text-[#5B21B6]">📄 سندات القبض/الصرف</h1><p className="text-gray-600 mt-2">قريباً...</p></div>;
       case "general-ledger":

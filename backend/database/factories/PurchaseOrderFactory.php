@@ -21,7 +21,7 @@ class PurchaseOrderFactory extends Factory
         return [
             'order_number' => fake()->unique()->bothify('PO-#####'),
             'branch_id' => \App\Models\Branch::inRandomOrder()->first() ?? \App\Models\Branch::factory(),
-            'supplier_id' => \App\Models\Supplier::inRandomOrder()->first() ?? \App\Models\Supplier::factory(),
+            'supplier_id' => \App\Domains\Purchasing\Models\Supplier::inRandomOrder()->first() ?? \App\Domains\Purchasing\Models\Supplier::factory(),
             'warehouse_id' => \App\Models\Warehouse::inRandomOrder()->first() ?? \App\Models\Warehouse::factory(),
             'user_id' => \App\Models\User::inRandomOrder()->first() ?? \App\Models\User::factory(),
             'order_date' => fake()->dateTimeBetween('-30 days', 'now'),
