@@ -5,10 +5,17 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\ProductPrice>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Domains\Inventory\Models\ProductPrice>
  */
 class ProductPriceFactory extends Factory
 {
+    /**
+     * The name of the factory's corresponding model.
+     *
+     * @var string
+     */
+    protected $model = \App\Domains\Inventory\Models\ProductPrice::class;
+
     /**
      * Define the model's default state.
      *
@@ -20,7 +27,7 @@ class ProductPriceFactory extends Factory
         $sellingPrice = $costPrice * fake()->randomFloat(2, 1.1, 2.5); // 10-150% markup
 
         return [
-            'product_id' => \App\Models\Product::factory(),
+            'product_id' => \App\Domains\Inventory\Models\Product::factory(),
             'unit_id' => \App\Models\Unit::inRandomOrder()->first() ?? \App\Models\Unit::factory(),
             'branch_id' => \App\Models\Branch::inRandomOrder()->first() ?? \App\Models\Branch::factory(),
             'cost_price' => $costPrice,

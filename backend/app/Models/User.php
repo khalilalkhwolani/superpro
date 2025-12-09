@@ -14,7 +14,7 @@ class User extends Authenticatable
 
     protected $fillable = [
         'username',
-        'email',
+        'email', 
         'password_hash',
         'full_name',
         'phone',
@@ -46,7 +46,7 @@ class User extends Authenticatable
 
     public function userProfile()
     {
-        return $this->hasOne(UserProfile::class);
+        return $this->hasOne(\App\Domains\HumanResources\Models\UserProfile::class);
     }
 
     // Spatie Permission handles roles relationship automatically via HasRoles trait
@@ -70,62 +70,62 @@ class User extends Authenticatable
 
     public function products()
     {
-        return $this->hasMany(Product::class, 'created_by');
+        return $this->hasMany(\App\Domains\Inventory\Models\Product::class, 'created_by');
     }
 
     public function inventoryMovements()
     {
-        return $this->hasMany(InventoryMovement::class, 'created_by');
+        return $this->hasMany(\App\Domains\Inventory\Models\InventoryMovement::class, 'created_by');
     }
 
     public function stocktakes()
     {
-        return $this->hasMany(Stocktake::class, 'created_by');
+        return $this->hasMany(\App\Domains\Inventory\Models\Stocktake::class, 'created_by');
     }
 
     public function inventoryAdjustments()
     {
-        return $this->hasMany(InventoryAdjustment::class, 'created_by');
+        return $this->hasMany(\App\Domains\Inventory\Models\InventoryAdjustment::class, 'created_by');
     }
 
     public function stockTransfers()
     {
-        return $this->hasMany(StockTransfer::class, 'created_by');
+        return $this->hasMany(\App\Domains\Inventory\Models\StockTransfer::class, 'created_by');
     }
 
     public function customers()
     {
-        return $this->hasMany(Customer::class, 'created_by');
+        return $this->hasMany(\App\Domains\Sales\Models\Customer::class, 'created_by');
     }
 
     public function promotions()
     {
-        return $this->hasMany(Promotion::class, 'created_by');
+        return $this->hasMany(\App\Domains\Sales\Models\Promotion::class, 'created_by');
     }
 
     public function salesInvoices()
     {
-        return $this->hasMany(SalesInvoice::class, 'user_id');
+        return $this->hasMany(\App\Domains\Sales\Models\SalesInvoice::class, 'user_id');
     }
 
     public function purchaseOrders()
     {
-        return $this->hasMany(PurchaseOrder::class, 'user_id');
+        return $this->hasMany(\App\Domains\Purchasing\Models\PurchaseOrder::class, 'user_id');
     }
 
     public function goodsReceipts()
     {
-        return $this->hasMany(GoodsReceipt::class, 'user_id');
+        return $this->hasMany(\App\Domains\Purchasing\Models\GoodsReceipt::class, 'user_id');
     }
 
     public function journalEntries()
     {
-        return $this->hasMany(JournalEntry::class, 'created_by');
+        return $this->hasMany(\App\Domains\Accounting\Models\JournalEntry::class, 'created_by');
     }
 
     public function paymentVouchers()
     {
-        return $this->hasMany(PaymentVoucher::class, 'created_by');
+        return $this->hasMany(\App\Domains\Finance\Models\PaymentVoucher::class, 'created_by');
     }
 
     public function expenses()
@@ -135,12 +135,12 @@ class User extends Authenticatable
 
     public function receivableTransactions()
     {
-        return $this->hasMany(ReceivableTransaction::class, 'created_by');
+        return $this->hasMany(\App\Domains\Finance\Models\ReceivableTransaction::class, 'created_by');
     }
 
     public function marketingCampaigns()
     {
-        return $this->hasMany(MarketingCampaign::class, 'created_by');
+        return $this->hasMany(\App\Domains\Sales\Models\MarketingCampaign::class, 'created_by');
     }
 
     public function reports()
@@ -155,7 +155,7 @@ class User extends Authenticatable
 
     public function endOfDayReports()
     {
-        return $this->hasMany(EndOfDayReport::class, 'created_by');
+        return $this->hasMany(\App\Domains\Finance\Models\EndOfDayReport::class, 'created_by');
     }
 
     public function systemSettings()
@@ -165,17 +165,17 @@ class User extends Authenticatable
 
     public function cashSessions()
     {
-        return $this->hasMany(CashSession::class, 'user_id');
+        return $this->hasMany(\App\Domains\Finance\Models\CashSession::class, 'user_id');
     }
 
     public function cashMovements()
     {
-        return $this->hasMany(CashMovement::class, 'created_by');
+        return $this->hasMany(\App\Domains\Finance\Models\CashMovement::class, 'created_by');
     }
 
     public function collectionRuns()
     {
-        return $this->hasMany(CollectionRun::class, 'created_by');
+        return $this->hasMany(\App\Domains\Finance\Models\CollectionRun::class, 'created_by');
     }
 
     public function approvedExpenses()
@@ -185,21 +185,21 @@ class User extends Authenticatable
 
     public function approvedPaymentVouchers()
     {
-        return $this->hasMany(PaymentVoucher::class, 'approved_by');
+        return $this->hasMany(\App\Domains\Finance\Models\PaymentVoucher::class, 'approved_by');
     }
 
     public function approvedInventoryAdjustments()
     {
-        return $this->hasMany(InventoryAdjustment::class, 'approved_by');
+        return $this->hasMany(\App\Domains\Inventory\Models\InventoryAdjustment::class, 'approved_by');
     }
 
     public function receivedStockTransfers()
     {
-        return $this->hasMany(StockTransfer::class, 'received_by');
+        return $this->hasMany(\App\Domains\Inventory\Models\StockTransfer::class, 'received_by');
     }
 
     public function adjustedStocktakeItems()
     {
-        return $this->hasMany(StocktakeItem::class, 'adjusted_by');
+        return $this->hasMany(\App\Domains\Inventory\Models\StocktakeItem::class, 'adjusted_by');
     }
 }

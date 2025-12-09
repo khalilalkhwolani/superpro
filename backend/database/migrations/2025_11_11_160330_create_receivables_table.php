@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('receivables', function (Blueprint $table) {
             $table->id();
             $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
-            $table->foreignId('invoice_id')->constrained('sales_invoices')->onDelete('cascade');
+            $table->foreignId('sales_invoice_id')->constrained('sales_invoices')->onDelete('cascade');
             $table->decimal('amount', 15, 2);
             $table->decimal('paid_amount', 15, 2)->default(0);
             $table->decimal('due_amount', 15, 2)->storedAs('amount - paid_amount');

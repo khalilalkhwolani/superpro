@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('sales_invoice_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('invoice_id')->constrained('sales_invoices')->onDelete('cascade');
+            $table->foreignId('sales_invoice_id')->constrained('sales_invoices')->onDelete('cascade');
             $table->foreignId('product_id')->constrained('products')->onDelete('restrict');
             $table->foreignId('variant_id')->nullable()->constrained('product_variants')->onDelete('set null');
             $table->decimal('quantity', 15, 4);

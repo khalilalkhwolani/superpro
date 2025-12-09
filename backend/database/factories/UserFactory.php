@@ -2,49 +2,31 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
- */
 class UserFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = User::class;
+
     public function definition(): array
     {
         return [
-            'username' => fake()->unique()->userName(),
-            'email' => fake()->unique()->safeEmail(),
-            'password_hash' => Hash::make('password'), // Static password for testing
-            'full_name' => fake()->name(),
-            'phone' => fake()->phoneNumber(),
-            'branch_id' => \App\Models\Branch::factory(),
-            'is_active' => fake()->boolean(90), // 90% chance of being active
+            'username' => $this->faker->unique()->userName(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'password_hash' => Hash::make('password'),
+            'full_name' => $this->faker->name(),
+            'phone' => $this->faker->phoneNumber(),
+            'branch_id' => 1, // Assume branch 1 exists
+            'is_active' => true,
         ];
     }
 
-    /**
-     * Indicate that the user is active.
-     */
-    public function active(): static
+    public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [
-            'is_active' => true,
-        ]);
-    }
-
-    /**
-     * Indicate that the user is inactive.
-     */
-    public function inactive(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'is_active' => false,
+            'email_verified_at' => null,
         ]);
     }
 }

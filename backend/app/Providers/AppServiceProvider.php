@@ -11,6 +11,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        // Register caching services
+        $this->app->singleton(\App\Shared\Services\MultiLevelCacheManager::class, function ($app) {
+            return new \App\Shared\Services\MultiLevelCacheManager();
+        });
+
+        $this->app->singleton(\App\Shared\Services\SmartCacheInvalidationService::class, function ($app) {
+            return new \App\Shared\Services\SmartCacheInvalidationService(
+                $app->make(\App\Shared\Services\MultiLevelCacheManager::class)
+            );
+        });
+
         $this->app->singleton(\App\Services\InventoryService::class, function ($app) {
             return new \App\Services\InventoryService($app->make(\App\Services\PurchaseOrderService::class));
         });
@@ -35,8 +46,8 @@ class AppServiceProvider extends ServiceProvider
             );
         });
 
-        $this->app->singleton(\App\Services\InventoryAdjustmentService::class, function ($app) {
-            return new \App\Services\InventoryAdjustmentService($app->make(\App\Services\InventoryService::class));
+        $this->app->singleton(\App\Domains\Inventory\Services\InventoryAdjustmentService::class, function ($app) {
+            return new \App\Domains\Inventory\Services\InventoryAdjustmentService($app->make(\App\Services\InventoryService::class));
         });
 
         $this->app->singleton(\App\Services\StockTransferService::class, function ($app) {

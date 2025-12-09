@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\laragon\www\project\backend\phpunit.xml" tests="39" assertions="174" errors="7" failures="0" skipped="0" time="25.767163">
+    <testsuite name="Unit" tests="21" assertions="118" errors="0" failures="0" skipped="0" time="22.415717">
+      <testsuite name="Tests\Unit\Domains\Sales\SalesInvoiceApplicationServiceTest" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceApplicationServiceTest.php" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="21.494749">
+        <testcase name="testCreateSalesInvoiceSuccessfully" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceApplicationServiceTest.php" line="33" class="Tests\Unit\Domains\Sales\SalesInvoiceApplicationServiceTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceApplicationServiceTest" assertions="3" time="21.427643"/>
+        <testcase name="testCreateSalesInvoiceHandlesDomainServiceException" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceApplicationServiceTest.php" line="77" class="Tests\Unit\Domains\Sales\SalesInvoiceApplicationServiceTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceApplicationServiceTest" assertions="2" time="0.036599"/>
+        <testcase name="testCreateSalesInvoiceRunsInTransaction" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceApplicationServiceTest.php" line="109" class="Tests\Unit\Domains\Sales\SalesInvoiceApplicationServiceTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceApplicationServiceTest" assertions="1" time="0.030507"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Domains\Sales\SalesInvoiceCreatedTest" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceCreatedTest.php" tests="9" assertions="30" errors="0" failures="0" skipped="0" time="0.409940">
+        <testcase name="testImplementsDomainEventInterface" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceCreatedTest.php" line="33" class="Tests\Unit\Domains\Sales\SalesInvoiceCreatedTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceCreatedTest" assertions="1" time="0.046861"/>
+        <testcase name="testGetAggregateIdReturnsInvoiceId" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceCreatedTest.php" line="38" class="Tests\Unit\Domains\Sales\SalesInvoiceCreatedTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceCreatedTest" assertions="1" time="0.027167"/>
+        <testcase name="testGetEventNameReturnsCorrectName" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceCreatedTest.php" line="43" class="Tests\Unit\Domains\Sales\SalesInvoiceCreatedTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceCreatedTest" assertions="1" time="0.036899"/>
+        <testcase name="testGetOccurredOnReturnsDateTimeImmutable" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceCreatedTest.php" line="48" class="Tests\Unit\Domains\Sales\SalesInvoiceCreatedTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceCreatedTest" assertions="5" time="0.050516"/>
+        <testcase name="testToArrayReturnsCorrectStructure" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceCreatedTest.php" line="56" class="Tests\Unit\Domains\Sales\SalesInvoiceCreatedTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceCreatedTest" assertions="11" time="0.061134"/>
+        <testcase name="testEventContainsInvoiceData" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceCreatedTest.php" line="75" class="Tests\Unit\Domains\Sales\SalesInvoiceCreatedTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceCreatedTest" assertions="1" time="0.045698"/>
+        <testcase name="testEventDataIntegrity" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceCreatedTest.php" line="80" class="Tests\Unit\Domains\Sales\SalesInvoiceCreatedTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceCreatedTest" assertions="6" time="0.047138"/>
+        <testcase name="testEventSerialization" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceCreatedTest.php" line="93" class="Tests\Unit\Domains\Sales\SalesInvoiceCreatedTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceCreatedTest" assertions="2" time="0.048787"/>
+        <testcase name="testEventWithNullId" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceCreatedTest.php" line="104" class="Tests\Unit\Domains\Sales\SalesInvoiceCreatedTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceCreatedTest" assertions="2" time="0.045740"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Domains\Sales\SalesInvoiceDataTest" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceDataTest.php" tests="5" assertions="75" errors="0" failures="0" skipped="0" time="0.278959">
+        <testcase name="testConstructWithValidData" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceDataTest.php" line="13" class="Tests\Unit\Domains\Sales\SalesInvoiceDataTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceDataTest" assertions="21" time="0.059075"/>
+        <testcase name="testConstructWithDefaultValues" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceDataTest.php" line="69" class="Tests\Unit\Domains\Sales\SalesInvoiceDataTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceDataTest" assertions="20" time="0.046821"/>
+        <testcase name="testToArrayReturnsCorrectStructure" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceDataTest.php" line="105" class="Tests\Unit\Domains\Sales\SalesInvoiceDataTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceDataTest" assertions="7" time="0.047277"/>
+        <testcase name="testFromModelCreatesDataFromModel" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceDataTest.php" line="131" class="Tests\Unit\Domains\Sales\SalesInvoiceDataTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceDataTest" assertions="22" time="0.089396"/>
+        <testcase name="testDataIntegrityWithLargeNumbers" file="C:\laragon\www\project\backend\tests\Unit\Domains\Sales\SalesInvoiceDataTest.php" line="199" class="Tests\Unit\Domains\Sales\SalesInvoiceDataTest" classname="Tests.Unit.Domains.Sales.SalesInvoiceDataTest" assertions="5" time="0.036390"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\SalesInvoiceDomainServiceTest" file="C:\laragon\www\project\backend\tests\Unit\SalesInvoiceDomainServiceTest.php" tests="4" assertions="7" errors="0" failures="0" skipped="0" time="0.232069">
+        <testcase name="testCreateInvoiceSuccess" file="C:\laragon\www\project\backend\tests\Unit\SalesInvoiceDomainServiceTest.php" line="25" class="Tests\Unit\SalesInvoiceDomainServiceTest" classname="Tests.Unit.SalesInvoiceDomainServiceTest" assertions="2" time="0.080256"/>
+        <testcase name="testCreateInvoiceNoItemsThrowsException" file="C:\laragon\www\project\backend\tests\Unit\SalesInvoiceDomainServiceTest.php" line="116" class="Tests\Unit\SalesInvoiceDomainServiceTest" classname="Tests.Unit.SalesInvoiceDomainServiceTest" assertions="2" time="0.058919"/>
+        <testcase name="testCreateInvoiceNegativeTotalThrowsException" file="C:\laragon\www\project\backend\tests\Unit\SalesInvoiceDomainServiceTest.php" line="184" class="Tests\Unit\SalesInvoiceDomainServiceTest" classname="Tests.Unit.SalesInvoiceDomainServiceTest" assertions="2" time="0.044304"/>
+        <testcase name="testCalculateTotals" file="C:\laragon\www\project\backend\tests\Unit\SalesInvoiceDomainServiceTest.php" line="265" class="Tests\Unit\SalesInvoiceDomainServiceTest" classname="Tests.Unit.SalesInvoiceDomainServiceTest" assertions="1" time="0.048590"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Integration" tests="8" assertions="22" errors="4" failures="0" skipped="0" time="0.407389">
+      <testsuite name="Tests\Integration\Domains\PurchasingToInventoryIntegrationTest" file="C:\laragon\www\project\backend\tests\Integration\Domains\PurchasingToInventoryIntegrationTest.php" tests="4" assertions="22" errors="0" failures="0" skipped="0" time="0.407389">
+        <testcase name="testGoodsReceiptCreationTriggersInventoryAdjustment" file="C:\laragon\www\project\backend\tests\Integration\Domains\PurchasingToInventoryIntegrationTest.php" line="34" class="Tests\Integration\Domains\PurchasingToInventoryIntegrationTest" classname="Tests.Integration.Domains.PurchasingToInventoryIntegrationTest" assertions="9" time="0.154639"/>
+        <testcase name="testEventDrivenProcessingMaintainsTransactionalIntegrityForPurchasing" file="C:\laragon\www\project\backend\tests\Integration\Domains\PurchasingToInventoryIntegrationTest.php" line="135" class="Tests\Integration\Domains\PurchasingToInventoryIntegrationTest" classname="Tests.Integration.Domains.PurchasingToInventoryIntegrationTest" assertions="7" time="0.083279"/>
+        <testcase name="testPartialGoodsReceiptUpdatesCorrectly" file="C:\laragon\www\project\backend\tests\Integration\Domains\PurchasingToInventoryIntegrationTest.php" line="210" class="Tests\Integration\Domains\PurchasingToInventoryIntegrationTest" classname="Tests.Integration.Domains.PurchasingToInventoryIntegrationTest" assertions="5" time="0.091314"/>
+        <testcase name="testListenerExecutionInQueueForPurchasing" file="C:\laragon\www\project\backend\tests\Integration\Domains\PurchasingToInventoryIntegrationTest.php" line="304" class="Tests\Integration\Domains\PurchasingToInventoryIntegrationTest" classname="Tests.Integration.Domains.PurchasingToInventoryIntegrationTest" assertions="1" time="0.078157"/>
+      </testsuite>
+      <testsuite name="Tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest" file="C:\laragon\www\project\backend\tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest.php" tests="4" assertions="0" errors="4" failures="0" skipped="0" time="0.000000">
+        <testcase name="testSalesInvoiceCreationTriggersCompleteEventDrivenFlow" file="C:\laragon\www\project\backend\tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest.php" line="56" class="Tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest" classname="Tests.Integration.Domains.SalesToInventoryToAccountingIntegrationTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest::testSalesInvoiceCreationTriggersCompleteEventDrivenFlow&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1364 Field 'code' doesn't have a default value (Connection: mysql, SQL: insert into `branches` (`name`, `updated_at`, `created_at`) values (Main Branch, 2025-11-26 18:30:24, 2025-11-26 18:30:24))
+&#13;
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:778
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:42
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\MySqlProcessor.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3853
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2235
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1436
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1401
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1240
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1219
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\helpers.php:390
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1218
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:725
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1958
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:725
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:712
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2540
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2556
+C:\laragon\www\project\backend\tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest.php:24</error>
+        </testcase>
+        <testcase name="testEventDrivenProcessingMaintainsTransactionalIntegrity" file="C:\laragon\www\project\backend\tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest.php" line="110" class="Tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest" classname="Tests.Integration.Domains.SalesToInventoryToAccountingIntegrationTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest::testEventDrivenProcessingMaintainsTransactionalIntegrity&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1364 Field 'code' doesn't have a default value (Connection: mysql, SQL: insert into `branches` (`name`, `updated_at`, `created_at`) values (Main Branch, 2025-11-26 18:30:24, 2025-11-26 18:30:24))
+&#13;
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:778
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:42
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\MySqlProcessor.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3853
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2235
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1436
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1401
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1240
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1219
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\helpers.php:390
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1218
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:725
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1958
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:725
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:712
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2540
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2556
+C:\laragon\www\project\backend\tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest.php:24</error>
+        </testcase>
+        <testcase name="testConcurrentSalesInvoicesMaintainDataConsistency" file="C:\laragon\www\project\backend\tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest.php" line="156" class="Tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest" classname="Tests.Integration.Domains.SalesToInventoryToAccountingIntegrationTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest::testConcurrentSalesInvoicesMaintainDataConsistency&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1364 Field 'code' doesn't have a default value (Connection: mysql, SQL: insert into `branches` (`name`, `updated_at`, `created_at`) values (Main Branch, 2025-11-26 18:30:24, 2025-11-26 18:30:24))
+&#13;
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:778
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:42
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\MySqlProcessor.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3853
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2235
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1436
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1401
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1240
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1219
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\helpers.php:390
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1218
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:725
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1958
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:725
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:712
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2540
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2556
+C:\laragon\www\project\backend\tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest.php:24</error>
+        </testcase>
+        <testcase name="testListenerExecutionMaintainsOrder" file="C:\laragon\www\project\backend\tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest.php" line="210" class="Tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest" classname="Tests.Integration.Domains.SalesToInventoryToAccountingIntegrationTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest::testListenerExecutionMaintainsOrder&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1364 Field 'code' doesn't have a default value (Connection: mysql, SQL: insert into `branches` (`name`, `updated_at`, `created_at`) values (Main Branch, 2025-11-26 18:30:24, 2025-11-26 18:30:24))
+&#13;
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:778
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:42
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\MySqlProcessor.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3853
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2235
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1436
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1401
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1240
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1219
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\helpers.php:390
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1218
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:725
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1958
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:725
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:712
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2540
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2556
+C:\laragon\www\project\backend\tests\Integration\Domains\SalesToInventoryToAccountingIntegrationTest.php:24</error>
+        </testcase>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Performance" tests="10" assertions="34" errors="3" failures="0" skipped="0" time="2.944057">
+      <testsuite name="Tests\Performance\Domains\EventDrivenFlowsPerformanceTest" file="C:\laragon\www\project\backend\tests\Performance\Domains\EventDrivenFlowsPerformanceTest.php" tests="5" assertions="16" errors="0" failures="0" skipped="0" time="1.239517">
+        <testcase name="testEventDrivenFlowPerformanceUnderLoad" file="C:\laragon\www\project\backend\tests\Performance\Domains\EventDrivenFlowsPerformanceTest.php" line="51" class="Tests\Performance\Domains\EventDrivenFlowsPerformanceTest" classname="Tests.Performance.Domains.EventDrivenFlowsPerformanceTest" assertions="2" time="0.136813"/>
+        <testcase name="testNPlusOneQueryPreventionInEventChains" file="C:\laragon\www\project\backend\tests\Performance\Domains\EventDrivenFlowsPerformanceTest.php" line="108" class="Tests\Performance\Domains\EventDrivenFlowsPerformanceTest" classname="Tests.Performance.Domains.EventDrivenFlowsPerformanceTest" assertions="4" time="0.139432"/>
+        <testcase name="testConcurrentSalesInvoiceCreationPerformance" file="C:\laragon\www\project\backend\tests\Performance\Domains\EventDrivenFlowsPerformanceTest.php" line="156" class="Tests\Performance\Domains\EventDrivenFlowsPerformanceTest" classname="Tests.Performance.Domains.EventDrivenFlowsPerformanceTest" assertions="5" time="0.199616"/>
+        <testcase name="testQueueProcessingPerformance" file="C:\laragon\www\project\backend\tests\Performance\Domains\EventDrivenFlowsPerformanceTest.php" line="214" class="Tests\Performance\Domains\EventDrivenFlowsPerformanceTest" classname="Tests.Performance.Domains.EventDrivenFlowsPerformanceTest" assertions="3" time="0.066224"/>
+        <testcase name="testMemoryUsageMonitoringDuringEventChains" file="C:\laragon\www\project\backend\tests\Performance\Domains\EventDrivenFlowsPerformanceTest.php" line="256" class="Tests\Performance\Domains\EventDrivenFlowsPerformanceTest" classname="Tests.Performance.Domains.EventDrivenFlowsPerformanceTest" assertions="2" time="0.697432"/>
+      </testsuite>
+      <testsuite name="Tests\Performance\ScalabilityPerformanceTest" file="C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php" tests="5" assertions="18" errors="3" failures="0" skipped="0" time="1.704541">
+        <testcase name="test_database_profiling_scalability_validation" file="C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php" line="54" class="Tests\Performance\ScalabilityPerformanceTest" classname="Tests.Performance.ScalabilityPerformanceTest" assertions="0" time="0.541493">
+          <error type="Illuminate\Database\QueryException">Tests\Performance\ScalabilityPerformanceTest::test_database_profiling_scalability_validation&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1364 Field 'invoice_number' doesn't have a default value (Connection: mysql, SQL: insert into `sales_invoices` (`updated_at`, `created_at`) values (2025-11-26 18:30:26, 2025-11-26 18:30:26))
+&#13;
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:778
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:42
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\MySqlProcessor.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3853
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2235
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1436
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1401
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1240
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:370
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Collections\Traits\EnumeratesValues.php:271
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:365
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:321
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Factories\Factory.php:315
+C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php:365
+C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php:57</error>
+        </testcase>
+        <testcase name="test_response_time_measurements_concurrent_invoice_creation" file="C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php" line="132" class="Tests\Performance\ScalabilityPerformanceTest" classname="Tests.Performance.ScalabilityPerformanceTest" assertions="0" time="0.088442">
+          <error type="Illuminate\Database\QueryException">Tests\Performance\ScalabilityPerformanceTest::test_response_time_measurements_concurrent_invoice_creation&#13;
+Illuminate\Database\QueryException: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`super_testing`.`journal_entry_lines`, CONSTRAINT `journal_entry_lines_account_id_foreign` FOREIGN KEY (`account_id`) REFERENCES `chart_of_accounts` (`id`) ON DELETE RESTRICT) (Connection: mysql, SQL: insert into `journal_entry_lines` (`account_id`, `debit_amount`, `description`, `line_no`, `entry_id`) values (3, 295, Accounts receivable from sales, 1, 1))
+&#13;
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:778
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:42
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\MySqlProcessor.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3853
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2235
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1436
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1401
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1240
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Relations\HasOneOrMany.php:370
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\helpers.php:390
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Relations\HasOneOrMany.php:367
+C:\laragon\www\project\backend\app\Domains\Accounting\Repositories\AccountingRepository.php:38
+C:\laragon\www\project\backend\app\Domains\Accounting\Domain\Services\AccountingDomainService.php:63
+C:\laragon\www\project\backend\app\Domains\Accounting\Application\AccountingApplicationService.php:18
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\DatabaseManager.php:489
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:363
+C:\laragon\www\project\backend\app\Domains\Accounting\Application\AccountingApplicationService.php:17
+C:\laragon\www\project\backend\app\Listeners\SalesInvoiceAccountingListener.php:19
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:508
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:315
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:295
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:505
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Foundation\Events\Dispatchable.php:14
+C:\laragon\www\project\backend\app\Domains\Sales\Application\SalesInvoiceApplicationService.php:24
+C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php:148
+C:\laragon\www\project\backend\app\Shared\Performance\PerformanceBenchmarkRunner.php:63
+C:\laragon\www\project\backend\app\Shared\Performance\PerformanceBenchmarkRunner.php:41
+C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php:136</error>
+        </testcase>
+        <testcase name="test_queue_processing_performance_with_monitoring" file="C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php" line="197" class="Tests\Performance\ScalabilityPerformanceTest" classname="Tests.Performance.ScalabilityPerformanceTest" assertions="0" time="0.085086">
+          <error type="Illuminate\Database\QueryException">Tests\Performance\ScalabilityPerformanceTest::test_queue_processing_performance_with_monitoring&#13;
+Illuminate\Database\QueryException: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`super_testing`.`journal_entry_lines`, CONSTRAINT `journal_entry_lines_account_id_foreign` FOREIGN KEY (`account_id`) REFERENCES `chart_of_accounts` (`id`) ON DELETE RESTRICT) (Connection: mysql, SQL: insert into `journal_entry_lines` (`account_id`, `debit_amount`, `description`, `line_no`, `entry_id`) values (3, 670.45, Accounts receivable from sales, 1, 2))
+&#13;
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:778
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:42
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\MySqlProcessor.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3853
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2235
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1436
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1401
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1240
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Relations\HasOneOrMany.php:370
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\helpers.php:390
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Relations\HasOneOrMany.php:367
+C:\laragon\www\project\backend\app\Domains\Accounting\Repositories\AccountingRepository.php:38
+C:\laragon\www\project\backend\app\Domains\Accounting\Domain\Services\AccountingDomainService.php:63
+C:\laragon\www\project\backend\app\Domains\Accounting\Application\AccountingApplicationService.php:18
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php:35
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Database\DatabaseManager.php:489
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Support\Facades\Facade.php:363
+C:\laragon\www\project\backend\app\Domains\Accounting\Application\AccountingApplicationService.php:17
+C:\laragon\www\project\backend\app\Listeners\SalesInvoiceAccountingListener.php:19
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:508
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:315
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:295
+C:\laragon\www\project\backend\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:505
+C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php:214
+C:\laragon\www\project\backend\app\Shared\Performance\PerformanceBenchmarkRunner.php:63
+C:\laragon\www\project\backend\app\Shared\Performance\PerformanceBenchmarkRunner.php:41
+C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php:204</error>
+        </testcase>
+        <testcase name="test_memory_usage_monitoring_bulk_operations" file="C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php" line="246" class="Tests\Performance\ScalabilityPerformanceTest" classname="Tests.Performance.ScalabilityPerformanceTest" assertions="6" time="0.324868">
+          <system-out>
+=== Memory Usage Monitoring ===
+Batch Size 10: 60MB, 28.32ms, 0 queries
+Batch Size 25: 60MB, 40.91ms, 0 queries
+Batch Size 50: 60MB, 60.63ms, 0 queries
+Batch Size 100: 60MB, 130.22ms, 0 queries
+================================
+
+</system-out>
+        </testcase>
+        <testcase name="test_comprehensive_erp_benchmark_scenarios" file="C:\laragon\www\project\backend\tests\Performance\ScalabilityPerformanceTest.php" line="305" class="Tests\Performance\ScalabilityPerformanceTest" classname="Tests.Performance.ScalabilityPerformanceTest" assertions="12" time="0.664651">
+          <system-out>
+=== Comprehensive ERP Benchmarks ===
+database_sales_queries: 2.18ms avg, 0MB memory
+business_sales_invoice_calculation: 0.05ms avg, 0MB memory
+api_product_search: 0.03ms avg, 0MB memory
+=====================================
+
+</system-out>
+        </testcase>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

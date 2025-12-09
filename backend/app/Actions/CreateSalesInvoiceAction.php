@@ -3,7 +3,7 @@
 namespace App\Actions;
 
 use App\Models\SalesInvoice;
-use App\Models\ProductPrice;
+use App\Domains\Inventory\Models\ProductPrice;
 use App\Repositories\SalesInvoiceRepository;
 use App\Actions\AdjustInventoryAction;
 use App\Actions\CreateSalesJournalEntryAction;
@@ -211,7 +211,7 @@ class CreateSalesInvoiceAction
     private function validateStockAvailability(array $items, int $warehouseId): void
     {
         foreach ($items as $item) {
-            $inventory = \App\Models\Inventory::where('product_id', $item['product_id'])
+            $inventory = \App\Domains\Inventory\Models\Inventory::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $warehouseId)
                 ->first();
 

@@ -40,8 +40,130 @@ return [
             'connection' => env('DB_QUEUE_CONNECTION'),
             'table' => env('DB_QUEUE_TABLE', 'jobs'),
             'queue' => env('DB_QUEUE', 'default'),
-            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 90),
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 300), // 5 minutes
             'after_commit' => false,
+            'timeout' => env('DB_QUEUE_TIMEOUT', 300), // Job timeout in seconds
+            'max_tries' => env('DB_QUEUE_MAX_TRIES', 3), // Maximum retry attempts
+            'backoff' => [60, 300, 900], // Exponential backoff in seconds
+            'memory' => env('DB_QUEUE_MEMORY', 128), // Memory limit in MB
+            'sleep' => env('DB_QUEUE_SLEEP', 3), // Sleep time between jobs
+            'max_jobs' => env('DB_QUEUE_MAX_JOBS', 1000), // Max jobs per worker
+            'max_exceptions' => env('DB_QUEUE_MAX_EXCEPTIONS', 3), // Max exceptions before stopping
+        ],
+
+        // Domain-specific queues for better organization and monitoring
+        'sales' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => 'sales',
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 300),
+            'after_commit' => false,
+            'timeout' => env('DB_QUEUE_TIMEOUT', 300),
+            'max_tries' => env('DB_QUEUE_MAX_TRIES', 3),
+            'backoff' => [60, 300, 900],
+            'memory' => env('DB_QUEUE_MEMORY', 128),
+            'sleep' => env('DB_QUEUE_SLEEP', 3),
+            'max_jobs' => env('DB_QUEUE_MAX_JOBS', 1000),
+            'max_exceptions' => env('DB_QUEUE_MAX_EXCEPTIONS', 3),
+        ],
+
+        'purchasing' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => 'purchasing',
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 300),
+            'after_commit' => false,
+            'timeout' => env('DB_QUEUE_TIMEOUT', 300),
+            'max_tries' => env('DB_QUEUE_MAX_TRIES', 3),
+            'backoff' => [60, 300, 900],
+            'memory' => env('DB_QUEUE_MEMORY', 128),
+            'sleep' => env('DB_QUEUE_SLEEP', 3),
+            'max_jobs' => env('DB_QUEUE_MAX_JOBS', 1000),
+            'max_exceptions' => env('DB_QUEUE_MAX_EXCEPTIONS', 3),
+        ],
+
+        'inventory' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => 'inventory',
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 300),
+            'after_commit' => false,
+            'timeout' => env('DB_QUEUE_TIMEOUT', 600), // Longer timeout for inventory operations
+            'max_tries' => env('DB_QUEUE_MAX_TRIES', 3),
+            'backoff' => [60, 300, 900],
+            'memory' => env('DB_QUEUE_MEMORY', 256), // Higher memory for inventory processing
+            'sleep' => env('DB_QUEUE_SLEEP', 3),
+            'max_jobs' => env('DB_QUEUE_MAX_JOBS', 1000),
+            'max_exceptions' => env('DB_QUEUE_MAX_EXCEPTIONS', 3),
+        ],
+
+        'accounting' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => 'accounting',
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 300),
+            'after_commit' => false,
+            'timeout' => env('DB_QUEUE_TIMEOUT', 600), // Longer timeout for financial calculations
+            'max_tries' => env('DB_QUEUE_MAX_TRIES', 3),
+            'backoff' => [60, 300, 900],
+            'memory' => env('DB_QUEUE_MEMORY', 256), // Higher memory for accounting operations
+            'sleep' => env('DB_QUEUE_SLEEP', 3),
+            'max_jobs' => env('DB_QUEUE_MAX_JOBS', 1000),
+            'max_exceptions' => env('DB_QUEUE_MAX_EXCEPTIONS', 3),
+        ],
+
+        'humanresources' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => 'humanresources',
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 300),
+            'after_commit' => false,
+            'timeout' => env('DB_QUEUE_TIMEOUT', 300),
+            'max_tries' => env('DB_QUEUE_MAX_TRIES', 3),
+            'backoff' => [60, 300, 900],
+            'memory' => env('DB_QUEUE_MEMORY', 128),
+            'sleep' => env('DB_QUEUE_SLEEP', 3),
+            'max_jobs' => env('DB_QUEUE_MAX_JOBS', 1000),
+            'max_exceptions' => env('DB_QUEUE_MAX_EXCEPTIONS', 3),
+        ],
+
+        // High priority queue for critical operations
+        'high-priority' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => 'high-priority',
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 180), // Shorter retry for high priority
+            'after_commit' => false,
+            'timeout' => env('HIGH_PRIORITY_QUEUE_TIMEOUT', 180), // Shorter timeout for urgent tasks
+            'max_tries' => env('HIGH_PRIORITY_QUEUE_MAX_TRIES', 5), // More retries for critical jobs
+            'backoff' => [30, 60, 120, 240, 480], // Aggressive backoff
+            'memory' => env('HIGH_PRIORITY_QUEUE_MEMORY', 256), // Higher memory for critical operations
+            'sleep' => env('HIGH_PRIORITY_QUEUE_SLEEP', 1), // Faster processing
+            'max_jobs' => env('HIGH_PRIORITY_QUEUE_MAX_JOBS', 500), // Fewer jobs per worker to maintain speed
+            'max_exceptions' => env('HIGH_PRIORITY_QUEUE_MAX_EXCEPTIONS', 5),
+        ],
+
+        // Dead letter queue for failed jobs that need manual review
+        'dead-letter' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => 'dead-letter',
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 3600), // 1 hour
+            'after_commit' => false,
+            'timeout' => env('DEAD_LETTER_QUEUE_TIMEOUT', 300), // Moderate timeout for processing dead letters
+            'max_tries' => env('DEAD_LETTER_QUEUE_MAX_TRIES', 1), // Only try once for dead letters
+            'backoff' => [], // No backoff for dead letters
+            'memory' => env('DEAD_LETTER_QUEUE_MEMORY', 128),
+            'sleep' => env('DEAD_LETTER_QUEUE_SLEEP', 5), // Slower processing for manual review items
+            'max_jobs' => env('DEAD_LETTER_QUEUE_MAX_JOBS', 100), // Limited jobs for dead letters
+            'max_exceptions' => env('DEAD_LETTER_QUEUE_MAX_EXCEPTIONS', 1),
         ],
 
         'beanstalkd' => [
@@ -120,6 +242,48 @@ return [
         'driver' => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
         'database' => env('DB_CONNECTION', 'sqlite'),
         'table' => 'failed_jobs',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Queue Monitoring Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Configuration for monitoring queue health and performance
+    |
+    */
+
+    'monitoring' => [
+        'enabled' => env('QUEUE_MONITORING_ENABLED', true),
+        'metrics' => [
+            'queue_sizes' => true,
+            'processing_times' => true,
+            'failure_rates' => true,
+            'retry_counts' => true,
+            'memory_usage' => true,
+            'throughput' => true,
+            'worker_performance' => true,
+        ],
+        'alerts' => [
+            'queue_size_threshold' => env('QUEUE_SIZE_ALERT_THRESHOLD', 100),
+            'failure_rate_threshold' => env('QUEUE_FAILURE_RATE_THRESHOLD', 0.1), // 10%
+            'processing_time_threshold' => env('QUEUE_PROCESSING_TIME_THRESHOLD', 300), // 5 minutes
+            'memory_threshold' => env('QUEUE_MEMORY_THRESHOLD', 512), // MB
+            'throughput_drop_threshold' => env('QUEUE_THROUGHPUT_DROP_THRESHOLD', 0.5), // 50% drop
+        ],
+        'dead_letter' => [
+            'enabled' => env('DEAD_LETTER_QUEUE_ENABLED', true),
+            'max_retries' => env('DEAD_LETTER_MAX_RETRIES', 3),
+            'auto_move_to_dead_letter' => env('AUTO_MOVE_TO_DEAD_LETTER', true),
+        ],
+        'performance' => [
+            'enable_job_chunking' => env('QUEUE_JOB_CHUNKING_ENABLED', true),
+            'chunk_size' => env('QUEUE_CHUNK_SIZE', 100),
+            'enable_memory_monitoring' => env('QUEUE_MEMORY_MONITORING_ENABLED', true),
+            'memory_check_interval' => env('QUEUE_MEMORY_CHECK_INTERVAL', 10), // seconds
+            'enable_auto_scaling' => env('QUEUE_AUTO_SCALING_ENABLED', false),
+            'scaling_threshold' => env('QUEUE_SCALING_THRESHOLD', 50), // queue size threshold
+        ],
     ],
 
 ];

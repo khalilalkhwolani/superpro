@@ -16,6 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('invoice_number', 50)->unique();
             $table->foreignId('branch_id')->constrained('branches')->onDelete('restrict');
+            $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('set null');
             $table->foreignId('customer_id')->nullable()->constrained('customers')->onDelete('set null');
             $table->foreignId('user_id')->constrained('users')->onDelete('restrict');
             $table->foreignId('cash_register_id')->nullable()->constrained('cash_registers')->onDelete('set null');
