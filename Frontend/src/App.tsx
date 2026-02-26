@@ -1,4 +1,5 @@
 import { useState } from "react";
+<<<<<<< HEAD
 import ManagerDashboard from "./components/ManagerDashboard";
 import CashierPOS from "./components/CashierPOS";
 import NewSale from "./components/NewSale";
@@ -40,17 +41,35 @@ import SystemSettings from "./components/SystemSettings";
 import JournalVouchers from "./components/JournalVouchers";
 import Login from "./components/Login";
 import Sidebar from "./components/Sidebar";
+=======
+import { Routes, Route, Navigate } from "react-router-dom";
+import { QueryClientProvider } from '@tanstack/react-query';
+import { Login } from "./features/auth";
+import { Sidebar, TopBar, SubHeader } from "@/shared/components/layout";
+import ProtectedRoute from "@/shared/components/auth/ProtectedRoute";
+import { AuthProvider, useAuth } from "@/shared/lib/auth/AuthContext";
+import { SubHeaderProvider } from "@/shared/contexts/SubHeaderContext";
+import { queryClient } from "@/shared/lib/query/queryClient";
+>>>>>>> 7debfa2 (Backup before frontend restructuring - Safe point)
 
-export default function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [currentScreen, setCurrentScreen] = useState<string>("ManagerDashboard");
-  const [isSidebarCollapsed, setIsSidebarCollapsed] =
-    useState(false);
+// Import Domain Routes
+import { coreRoutes } from "@/domains/core/routes";
+import { salesRoutes } from "@/domains/sales/routes";
+import { inventoryRoutes } from "@/domains/inventory/routes";
+import { purchasingRoutes } from "@/domains/purchasing/routes";
+import { financeRoutes } from "@/domains/finance/routes";
+import { accountingRoutes } from "@/domains/accounting/routes";
+import { humanResourcesRoutes } from "@/domains/HR/routes";
+import { customerRelationshipRoutes } from "@/domains/customerRelationship/routes";
+import { reportingRoutes } from "@/domains/reporting/routes";
+import { settingsRoutes } from "@/domains/settings/routes";
+import { productsRoutes } from "@/domains/products/routes";
 
-  const handleLogin = () => {
-    setIsLoggedIn(true);
-  };
+function AppContent() {
+  const { isAuthenticated } = useAuth();
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
+<<<<<<< HEAD
   const handleLogout = () => {
     setIsLoggedIn(false);
     setCurrentScreen("pos");
@@ -166,22 +185,88 @@ export default function App() {
   if (!isLoggedIn) {
     return <Login onLogin={handleLogin} />;
   }
+=======
+  // Toggle sidebar
+  const toggleSidebar = () => setIsSidebarCollapsed(!isSidebarCollapsed);
+>>>>>>> 7debfa2 (Backup before frontend restructuring - Safe point)
 
   return (
-    <div className="min-h-screen bg-[#f4f6f8]" dir="rtl">
-      <Sidebar
-        currentScreen={currentScreen}
-        onScreenChange={setCurrentScreen}
-        onLogout={handleLogout}
-        onCollapsedChange={setIsSidebarCollapsed}
+    <Routes>
+      {/* Public routes */}
+      <Route
+        path="/login"
+        element={
+          isAuthenticated ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <Login />
+          )
+        }
       />
-      <main
-        className={`transition-all duration-300 ${
-          isSidebarCollapsed ? "lg:mr-20" : "lg:mr-64"
-        }`}
-      >
-        {renderScreen()}
-      </main>
-    </div>
+
+      {/* Protected routes */}
+      <Route
+        path="/*"
+        element={
+          <ProtectedRoute isAuthenticated={isAuthenticated}>
+            <div className="min-h-screen bg-[#f4f6f8]" dir="rtl">
+              {/* Sidebar */}
+              <Sidebar
+                isCollapsed={isSidebarCollapsed}
+                onCollapsedChange={setIsSidebarCollapsed}
+              />
+
+              {/* Main Content Area */}
+              <div
+                className={`transition-all duration-300 flex flex-col min-h-screen ${isSidebarCollapsed ? "lg:mr-20" : "lg:mr-64"
+                  }`}
+              >
+                {/* TopBar - الشريط العلوي الثابت */}
+                <TopBar
+                  onSidebarToggle={toggleSidebar}
+                  isSidebarCollapsed={isSidebarCollapsed}
+                />
+
+                {/* SubHeader - الشريط الفرعي (ديناميكي) */}
+                <SubHeader />
+
+                {/* Page Content - مع مسافة كافية */}
+                <main className="flex-1 p-4 lg:p-6">
+                  <Routes>
+                    {/* Default redirect */}
+                    <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+                    {/* Domain Routes - organized by domain */}
+                    {coreRoutes}
+                    {salesRoutes}
+                    {inventoryRoutes}
+                    {purchasingRoutes}
+                    {financeRoutes}
+                    {accountingRoutes}
+                    {humanResourcesRoutes}
+                    {customerRelationshipRoutes}
+                    {reportingRoutes}
+                    {settingsRoutes}
+                    {productsRoutes}
+                  </Routes>
+                </main>
+              </div>
+            </div>
+          </ProtectedRoute>
+        }
+      />
+    </Routes>
+  );
+}
+
+export default function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <SubHeaderProvider>
+          <AppContent />
+        </SubHeaderProvider>
+      </AuthProvider>
+    </QueryClientProvider>
   );
 }

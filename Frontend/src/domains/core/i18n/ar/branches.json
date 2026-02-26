@@ -1,0 +1,22 @@
+{
+    "title": "الفروع",
+    "addBranch": "إضافة فرع",
+    "code": "الكود",
+    "name": "الاسم",
+    "address": "العنوان",
+    "phone": "الهاتف",
+    "email": "البريد الإلكتروني",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "actions": "الإجراءات",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "loading": "جاري التحميل...",
+    "noBranches": "لا توجد فروع",
+    "createSuccess": "تم إنشاء الفرع بنجاح",
+    "updateSuccess": "تم تحديث الفرع بنجاح",
+    "deleteSuccess": "تم حذف الفرع بنجاح",
+    "deleteConfirm": "هل أنت متأكد من حذف هذا الفرع؟"
+}
