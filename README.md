@@ -2,6 +2,10 @@
 
 Super Pro is an ERP project in development. The Laravel backend defines business entities such as branches, warehouses, currencies, taxes and units. Two React workspaces are present, so check which client you intend to change before editing a screen.
 
+![Simulated Arabic ERP dashboard comparing weekly purchases and sales alongside five product categories](docs/previews/manager-dashboard.webp)
+
+*UI simulation based on the [manager dashboard](Frontend/src/features/dashboard/components/ManagerDashboard.tsx). The weekly chart and category bars use the component’s sample values. All figures are illustrative.*
+
 ## Repository guide
 
 | Directory | Role |
